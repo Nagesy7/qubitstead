@@ -1,0 +1,17 @@
+{
+  "rotationSignature": "Y34ruHtJKn7jnuMU4mw6fqnZwNtuqBtoR5qbR6cbGF5pxbnLRvBAAtFdK5Y9Y6hQ4dTeqAnYk4MaktqdyqYyB59",
+  "explorer": "https://explorer.solana.com/tx/Y34ruHtJKn7jnuMU4mw6fqnZwNtuqBtoR5qbR6cbGF5pxbnLRvBAAtFdK5Y9Y6hQ4dTeqAnYk4MaktqdyqYyB59?cluster=devnet",
+  "slot": "536228208",
+  "sizeBytes": 2823,
+  "unitsConsumed": "1158215",
+  "err": null,
+  "vectorAccount": "8ddMvwertQhrt4m19nLJwtW17vjBXiV4J8RdZfj7LGZY",
+  "systemWallet": "2kDL6SdJpJSqoTvryAKgDavoQM6VAWT1CjsMomE8F3Gr",
+  "oldVerifier": "8g1iFffdk1rijdWT6dCTbnAdzB3FSc3bzeLAiUKcTrEp",
+  "newVerifier": "6LoEpAAt7gL7o3QznFTBeCSAhMLWWhUShPsfvy1QjhFh",
+  "newAccountLen": 21968,
+  "newKeyLen": 1312,
+  "newNonceHex": "e78395521bc7b720a8cf367ea7f644a41ba270eafec4de764745c7b9141674ce",
+  "xmssLeafUsed": 1,
+  "builderRemainingSol": 2.16440362
+}

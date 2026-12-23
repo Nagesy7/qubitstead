@@ -1,0 +1,15 @@
+{
+  "name": "solana-qr-challenge8-agility",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "rotate": "bun run src/rotate-devnet.ts",
+    "proof": "bun run src/proof-devnet.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.0.1",
+    "@noble/post-quantum": "^0.8.1",
+    "@solana/kit": "^8.7.0"
+  }
+}

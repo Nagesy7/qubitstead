@@ -1,0 +1,16 @@
+{
+  "name": "solana-qr-challenge10-qday-audit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "audit": "bun run src/audit-devnet.ts",
+    "setup": "bun run src/setup-mint-devnet.ts",
+    "proof": "bun run src/proof-devnet.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.0.1",
+    "@noble/post-quantum": "^0.8.1",
+    "@solana/kit": "^8.7.0"
+  }
+}

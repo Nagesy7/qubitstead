@@ -1,0 +1,15 @@
+{
+  "name": "solana-qr-challenge6-quantum-swap",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "sim": "bun src/swap.ts",
+    "send": "bun src/swap.ts --send"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.0.1",
+    "@noble/post-quantum": "^0.8.1",
+    "@solana/kit": "^8.7.0"
+  }
+}

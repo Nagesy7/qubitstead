@@ -8,7 +8,22 @@ This repository lets anyone independently check what Qubitstead says it built: t
 
 ## Solana Quantum Readiness Challenges
 
-Public proof board for our devnet challenge builds (program IDs, finalized transactions, compute units, test counts, source): [v2/CHALLENGES.md](v2/CHALLENGES.md) · [qubitstead.com/challenges](https://qubitstead.com/challenges). Devnet challenge builds are unaudited reference code and are separate from the live mainnet vaults.
+**10 of 10 challenges passed**, ranked on all 8 optimization boards ([official profile](https://solana.com/quantum/readiness-challenges/u/qubitstead), completed 24 Dec 2026). Public proof board for our devnet challenge builds (program IDs, finalized transactions, compute units, test counts, source): [v2/CHALLENGES.md](v2/CHALLENGES.md) · [qubitstead.com/challenges](https://qubitstead.com/challenges). Devnet challenge builds are unaudited reference code and are separate from the live mainnet vaults.
+
+| # | Challenge | Result | Score |
+|---|-----------|--------|-------|
+| 1 | Challenge 1 | PASSED | pass/fail |
+| 2 | Falcon-512 Spend | #20 | `177,888` CU |
+| 3 | One-Time Winternitz Vault | #8 | `34,628` CU |
+| 4 | Falcon Gate | #9 | `170,201` CU |
+| 5 | The Heavy Key | #12 of 15 | `263,701` CU |
+| 6 | Quantum Swap | #13 | `227,024` CU (`1,579` B v1 tx) |
+| 7 | Airlock | #12 of 16 | `2,428` B (ties #1 wire size), `225,313` CU |
+| 8 | Crypto Agility | #12 of 15 | `1,158,215` CU |
+| 9 | SPHINCS+ the Hard Way | #7 of 14 | `342,710` CU normalized |
+| 10 | Q-Day Audit | PASSED | pass/fail |
+
+Transaction receipts and devnet Explorer links for every challenge are in [v2/CHALLENGES.md](v2/CHALLENGES.md).
 
 ## Verify it in 30 seconds
 
@@ -211,6 +226,8 @@ domain is `qubitstead-birth-record-v1:`; the Falcon-512 signature verifies; the 
 | Path | What it is |
 |---|---|
 | [README.md](README.md) | This file |
+| [v2/CHALLENGES.md](v2/CHALLENGES.md) | Solana Quantum Readiness Challenges proof board: 10 / 10 passed, exact ranks, CU / wire sizes and devnet Explorer links |
+| [v2/](v2/README.md) | Devnet challenge sources: `winternitz-vault` (C3), `falcon-gate` (C4), `heavy-key` (C5), `quantum-swap` (C6), `airlock` (C7), `crypto-agility-rotation` (C8), `sphincs-hard-way` (C9), `qday-audit` (C10) |
 | [CHECKSUMS.sha256](CHECKSUMS.sha256) | SHA-256 of `vector.so`, the patch and the verifier |
 | [patches/vector-v3-patch.diff](patches/vector-v3-patch.diff) | Exact diff from upstream Vector `4b31a5d` |
 | [tools/verify-birth-record.mjs](tools/verify-birth-record.mjs) | Birth-record verifier |

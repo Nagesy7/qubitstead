@@ -1,0 +1,17 @@
+{
+  "proofSignature": "4AXdwpLnJ6WAgDaJTP4aYpNFTpw7fd9UypCLp7zBL7fknJ37nsHzwi3caixHPkkqTjBn77jDtGq6c8s5Qs23hu8V",
+  "explorer": "https://explorer.solana.com/tx/4AXdwpLnJ6WAgDaJTP4aYpNFTpw7fd9UypCLp7zBL7fknJ37nsHzwi3caixHPkkqTjBn77jDtGq6c8s5Qs23hu8V?cluster=devnet",
+  "slot": "536228335",
+  "sizeBytes": 3766,
+  "unitsConsumed": "457745",
+  "err": null,
+  "target": "HYLV9oiefC9RcXEXMSMqapz7hCreLghBFdV95XvHGdNk",
+  "lamportsSent": "1000000",
+  "targetDeltaLamports": "1000000",
+  "multisigSettings": "GTD6WmASosk8nuYndexyQRyYhTu4ADu2doWZiEiyRUtC",
+  "multisigVault0": "9WE1Hhumpa334HqX7cyjJzARDUVYaNCXtCwVAPr95QR1",
+  "falconVector": "27M8D5SuDNe1zoD1q8qZTAR55wwtdfUBPpEvdv8vbtGm",
+  "mldsa44Vector": "8ddMvwertQhrt4m19nLJwtW17vjBXiV4J8RdZfj7LGZY",
+  "builderRemainingSol": 2.16439862,
+  "vaultRemainingSol": 0.018
+}

@@ -1,0 +1,14 @@
+{
+  "signature": "2KLdEL16kk3NHnmrWfq5H2xQjcW3fBZ7gyw8Um3t29S3aGMVYSa9QBm9NL1BJEBpfSqePMqqb8pHYVE2ioXyi92E",
+  "slot": "536221619",
+  "version": 1,
+  "err": null,
+  "computeUnitsConsumed": "227024",
+  "fee": "5000",
+  "hasFalconVerifier": true,
+  "hasVector": true,
+  "hasRaydiumCpmm": true,
+  "wsolAtaClosed": true,
+  "qagrvBalanceRaw": "99144",
+  "qagrvBalanceUi": "0.099144"
+}

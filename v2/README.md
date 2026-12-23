@@ -8,10 +8,12 @@ Zero-dependency Node.js ESM modules (`>=18`, tested on Node 24) and verified Sol
 - `pq-recovery/` — Deterministic **Ed25519 ↔ PQ Recovery Binding** (`falcon-512`, `ml-dsa-44`, `xmss`, `slh-dsa-128s`) with real Ed25519 signatures and SPL Memo anchors (`qubitstead:v2:pq-bind:<scheme>:<hash16>`). Working-today bridge until Anza's native `PQ Key Registry` activates.
 - `INTEGRATION_BLUEPRINT.md` — Verified Dec 2026 Solana native PQ integration matrix (Blueshift Vector PR #13 + `STARKraft`, Squads mainnet ML-DSA-44 + Falcon-512 multisig, Anza Feb 2027 `SIMD-0759`/`SIMD-0772`, Project Eleven `Yellowpages`, and Algorand/QRL/NEAR/Starknet Solana-fit equivalents).
 
+- `winternitz-vault/`, `falcon-gate/`, `heavy-key/`, `quantum-swap/`, `airlock/`, `crypto-agility-rotation/`, `sphincs-hard-way/`, `qday-audit/` — **devnet-only** sources for Solana Quantum Readiness Challenges 3–10 (10 / 10 passed). See [CHALLENGES.md](CHALLENGES.md). These are unaudited reference builds; the challenge scripts read your own devnet signing keys from `$KEYS_DIR` and no keys are committed.
+
 ## Run Tests
 
 ```bash
 node --test v2/pq-grants/index.test.mjs v2/pq-recovery/index.test.mjs
 ```
 
-All modules are MIT-licensed, zero-dependency, and contain no private keys or mainnet write logic.
+The `pq-grants` and `pq-recovery` modules are MIT-licensed, zero-dependency, and contain no private keys or mainnet write logic. The challenge folders are devnet reference code with their own dependencies (see each folder's README).
