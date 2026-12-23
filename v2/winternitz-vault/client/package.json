@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@blueshift-gg/solana-winternitz": "0.3.0",
+    "@solana/web3.js": "1"
+  }
+}

@@ -1,0 +1,1047 @@
+{
+ "metrics": {
+  "falcon-variance:initialize[0]": [
+   {
+    "status": "ok",
+    "cu": 9988,
+    "v1": 1321,
+    "legacy": 1297,
+    "ix_data": 1027,
+    "n_ix": 1
+   }
+  ],
+  "falcon-variance:withdraw#0": [
+   {
+    "status": "ok",
+    "cu": 167260,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon-variance:withdraw#1": [
+   {
+    "status": "ok",
+    "cu": 177068,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon-variance:withdraw#2": [
+   {
+    "status": "ok",
+    "cu": 166852,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon-variance:withdraw#3": [
+   {
+    "status": "ok",
+    "cu": 176791,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon-variance:withdraw#4": [
+   {
+    "status": "ok",
+    "cu": 176867,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon-variance:withdraw#5": [
+   {
+    "status": "ok",
+    "cu": 167009,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon-variance:withdraw#6": [
+   {
+    "status": "ok",
+    "cu": 176511,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon-variance:withdraw#7": [
+   {
+    "status": "ok",
+    "cu": 177142,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:atomic:initialize[0]": [
+   {
+    "status": "ok",
+    "cu": 12988,
+    "v1": 1321,
+    "legacy": 1297,
+    "ix_data": 1027,
+    "n_ix": 1
+   }
+  ],
+  "falcon512->mldsa44:atomic:falcon512-withdraw": [
+   {
+    "status": "ok",
+    "cu": 166582,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:atomic:falcon512-system-transfer": [
+   {
+    "status": "ok",
+    "cu": 178044,
+    "v1": 1131,
+    "legacy": 1105,
+    "ix_data": 696,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:atomic:migrate+initialize x3": [
+   {
+    "status": "ok",
+    "cu": 1294255,
+    "v1": 2470,
+    "legacy": 2442,
+    "ix_data": 2041,
+    "n_ix": 6
+   }
+  ],
+  "falcon512->mldsa44:atomic:OLD-falcon-withdraw-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:atomic:OLD-falcon-system-transfer-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1131,
+    "legacy": 1105,
+    "ix_data": 696,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:atomic:OLD-falcon-re-migrate-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1125,
+    "legacy": 1099,
+    "ix_data": 720,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:atomic:OLD-falcon-stale-unsent-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:atomic:OLD-falcon-already-landed-replay-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:atomic:NEW-mldsa44-withdraw": [
+   {
+    "status": "ok",
+    "cu": 262765,
+    "v1": 2818,
+    "legacy": 2792,
+    "ix_data": 2447,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:atomic:NEW-mldsa44-system-transfer": [
+   {
+    "status": "ok",
+    "cu": 264082,
+    "v1": 2885,
+    "legacy": 2859,
+    "ix_data": 2450,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:atomic:NEW-replay-of-landed-tx": [
+   {
+    "status": "fail(Failure(1, MissingRequiredSignature))",
+    "cu": 260593,
+    "v1": 2818,
+    "legacy": 2792,
+    "ix_data": 2447,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:split:initialize[0]": [
+   {
+    "status": "ok",
+    "cu": 6988,
+    "v1": 1321,
+    "legacy": 1297,
+    "ix_data": 1027,
+    "n_ix": 1
+   },
+   {
+    "status": "ok",
+    "cu": 429863,
+    "v1": 1609,
+    "legacy": 1585,
+    "ix_data": 1315,
+    "n_ix": 1
+   }
+  ],
+  "falcon512->mldsa44:split:falcon512-withdraw": [
+   {
+    "status": "ok",
+    "cu": 176551,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:split:falcon512-system-transfer": [
+   {
+    "status": "ok",
+    "cu": 168294,
+    "v1": 1131,
+    "legacy": 1105,
+    "ix_data": 696,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:split:migrate-only": [
+   {
+    "status": "ok",
+    "cu": 166846,
+    "v1": 1125,
+    "legacy": 1099,
+    "ix_data": 720,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:split:LIMBO-old-falcon-withdraw": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:split:LIMBO-old-falcon-stale-unsent": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:split:LIMBO-old-falcon-already-landed-replay": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:split:initialize[1]": [
+   {
+    "status": "ok",
+    "cu": 505627,
+    "v1": 297,
+    "legacy": 272,
+    "ix_data": 3,
+    "n_ix": 1
+   }
+  ],
+  "falcon512->mldsa44:split:initialize[2]": [
+   {
+    "status": "ok",
+    "cu": 180631,
+    "v1": 297,
+    "legacy": 272,
+    "ix_data": 3,
+    "n_ix": 1
+   }
+  ],
+  "falcon512->mldsa44:split:OLD-falcon-withdraw-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:split:OLD-falcon-system-transfer-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1131,
+    "legacy": 1105,
+    "ix_data": 696,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:split:OLD-falcon-re-migrate-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1125,
+    "legacy": 1099,
+    "ix_data": 720,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:split:OLD-falcon-stale-unsent-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:split:OLD-falcon-already-landed-replay-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:split:NEW-mldsa44-withdraw": [
+   {
+    "status": "ok",
+    "cu": 262975,
+    "v1": 2818,
+    "legacy": 2792,
+    "ix_data": 2447,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:split:NEW-mldsa44-system-transfer": [
+   {
+    "status": "ok",
+    "cu": 263723,
+    "v1": 2885,
+    "legacy": 2859,
+    "ix_data": 2450,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->mldsa44:split:NEW-replay-of-landed-tx": [
+   {
+    "status": "fail(Failure(1, MissingRequiredSignature))",
+    "cu": 260803,
+    "v1": 2818,
+    "legacy": 2792,
+    "ix_data": 2447,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->falcon512:atomic:initialize[0]": [
+   {
+    "status": "ok",
+    "cu": 8488,
+    "v1": 1321,
+    "legacy": 1297,
+    "ix_data": 1027,
+    "n_ix": 1
+   }
+  ],
+  "falcon512->falcon512:atomic:falcon512-withdraw": [
+   {
+    "status": "ok",
+    "cu": 176620,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->falcon512:atomic:falcon512-system-transfer": [
+   {
+    "status": "ok",
+    "cu": 177998,
+    "v1": 1131,
+    "legacy": 1105,
+    "ix_data": 696,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->falcon512:atomic:migrate+initialize x1": [
+   {
+    "status": "ok",
+    "cu": 170465,
+    "v1": 2128,
+    "legacy": 2102,
+    "ix_data": 1747,
+    "n_ix": 4
+   }
+  ],
+  "falcon512->falcon512:atomic:OLD-falcon-withdraw-after-migrate": [
+   {
+    "status": "fail(Failure(0, MissingRequiredSignature))",
+    "cu": 163382,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->falcon512:atomic:OLD-falcon-system-transfer-after-migrate": [
+   {
+    "status": "fail(Failure(0, MissingRequiredSignature))",
+    "cu": 163048,
+    "v1": 1131,
+    "legacy": 1105,
+    "ix_data": 696,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->falcon512:atomic:OLD-falcon-re-migrate-after-migrate": [
+   {
+    "status": "fail(Failure(0, MissingRequiredSignature))",
+    "cu": 173289,
+    "v1": 1125,
+    "legacy": 1099,
+    "ix_data": 720,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->falcon512:atomic:OLD-falcon-stale-unsent-after-migrate": [
+   {
+    "status": "fail(Failure(0, MissingRequiredSignature))",
+    "cu": 173042,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->falcon512:atomic:OLD-falcon-already-landed-replay-after-migrate": [
+   {
+    "status": "fail(Failure(0, MissingRequiredSignature))",
+    "cu": 173071,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->falcon512:atomic:NEW-falcon512-withdraw": [
+   {
+    "status": "ok",
+    "cu": 166777,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->falcon512:atomic:NEW-falcon512-system-transfer": [
+   {
+    "status": "ok",
+    "cu": 177770,
+    "v1": 1131,
+    "legacy": 1105,
+    "ix_data": 696,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->falcon512:atomic:NEW-replay-of-landed-tx": [
+   {
+    "status": "fail(Failure(1, MissingRequiredSignature))",
+    "cu": 164688,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:atomic:initialize[0]": [
+   {
+    "status": "ok",
+    "cu": 6988,
+    "v1": 1321,
+    "legacy": 1297,
+    "ix_data": 1027,
+    "n_ix": 1
+   }
+  ],
+  "falcon512->xmss:atomic:falcon512-withdraw": [
+   {
+    "status": "ok",
+    "cu": 176713,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:atomic:falcon512-system-transfer": [
+   {
+    "status": "ok",
+    "cu": 168065,
+    "v1": 1131,
+    "legacy": 1105,
+    "ix_data": 696,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:atomic:migrate+initialize x1": [
+   {
+    "status": "ok",
+    "cu": 179498,
+    "v1": 1181,
+    "legacy": 1154,
+    "ix_data": 768,
+    "n_ix": 4
+   }
+  ],
+  "falcon512->xmss:atomic:OLD-falcon-withdraw-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:atomic:OLD-falcon-system-transfer-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1131,
+    "legacy": 1105,
+    "ix_data": 696,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:atomic:OLD-falcon-re-migrate-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1125,
+    "legacy": 1099,
+    "ix_data": 720,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:atomic:OLD-falcon-stale-unsent-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:atomic:OLD-falcon-already-landed-replay-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:atomic:NEW-xmss-withdraw": [
+   {
+    "status": "ok",
+    "cu": 40501,
+    "v1": 1444,
+    "legacy": 1418,
+    "ix_data": 1073,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:atomic:NEW-xmss-system-transfer": [
+   {
+    "status": "ok",
+    "cu": 41921,
+    "v1": 1511,
+    "legacy": 1485,
+    "ix_data": 1076,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:atomic:NEW-replay-of-landed-tx": [
+   {
+    "status": "fail(Failure(0, Custom(256)))",
+    "cu": 191,
+    "v1": 1444,
+    "legacy": 1418,
+    "ix_data": 1073,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:atomic:NEW-xmss-leaf-reuse": [
+   {
+    "status": "fail(Failure(0, Custom(256)))",
+    "cu": 191,
+    "v1": 1444,
+    "legacy": 1418,
+    "ix_data": 1073,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:atomic:NEW-xmss-withdraw-leaf2-control": [
+   {
+    "status": "ok",
+    "cu": 40500,
+    "v1": 1444,
+    "legacy": 1418,
+    "ix_data": 1073,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:initialize[0]": [
+   {
+    "status": "ok",
+    "cu": 6988,
+    "v1": 1321,
+    "legacy": 1297,
+    "ix_data": 1027,
+    "n_ix": 1
+   },
+   {
+    "status": "ok",
+    "cu": 2168,
+    "v1": 342,
+    "legacy": 317,
+    "ix_data": 48,
+    "n_ix": 1
+   }
+  ],
+  "falcon512->xmss:split:falcon512-withdraw": [
+   {
+    "status": "ok",
+    "cu": 166702,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:falcon512-system-transfer": [
+   {
+    "status": "ok",
+    "cu": 177908,
+    "v1": 1131,
+    "legacy": 1105,
+    "ix_data": 696,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:migrate-only": [
+   {
+    "status": "ok",
+    "cu": 177247,
+    "v1": 1125,
+    "legacy": 1099,
+    "ix_data": 720,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:LIMBO-old-falcon-withdraw": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:LIMBO-old-falcon-stale-unsent": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:LIMBO-old-falcon-already-landed-replay": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:OLD-falcon-withdraw-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:OLD-falcon-system-transfer-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1131,
+    "legacy": 1105,
+    "ix_data": 696,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:OLD-falcon-re-migrate-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1125,
+    "legacy": 1099,
+    "ix_data": 720,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:OLD-falcon-stale-unsent-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:OLD-falcon-already-landed-replay-after-migrate": [
+   {
+    "status": "fail(Failure(0, InvalidAccountData))",
+    "cu": 71,
+    "v1": 1064,
+    "legacy": 1038,
+    "ix_data": 693,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:NEW-xmss-withdraw": [
+   {
+    "status": "ok",
+    "cu": 40499,
+    "v1": 1444,
+    "legacy": 1418,
+    "ix_data": 1073,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:NEW-xmss-system-transfer": [
+   {
+    "status": "ok",
+    "cu": 41925,
+    "v1": 1511,
+    "legacy": 1485,
+    "ix_data": 1076,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:NEW-replay-of-landed-tx": [
+   {
+    "status": "fail(Failure(0, Custom(256)))",
+    "cu": 191,
+    "v1": 1444,
+    "legacy": 1418,
+    "ix_data": 1073,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:NEW-xmss-leaf-reuse": [
+   {
+    "status": "fail(Failure(0, Custom(256)))",
+    "cu": 191,
+    "v1": 1444,
+    "legacy": 1418,
+    "ix_data": 1073,
+    "n_ix": 3
+   }
+  ],
+  "falcon512->xmss:split:NEW-xmss-withdraw-leaf2-control": [
+   {
+    "status": "ok",
+    "cu": 40496,
+    "v1": 1444,
+    "legacy": 1418,
+    "ix_data": 1073,
+    "n_ix": 3
+   }
+  ],
+  "fresh-mldsa44:initialize[0]": [
+   {
+    "status": "ok",
+    "cu": 437659,
+    "v1": 1609,
+    "legacy": 1585,
+    "ix_data": 1315,
+    "n_ix": 1
+   }
+  ],
+  "fresh-mldsa44:initialize[1]": [
+   {
+    "status": "ok",
+    "cu": 506718,
+    "v1": 297,
+    "legacy": 272,
+    "ix_data": 3,
+    "n_ix": 1
+   }
+  ],
+  "fresh-mldsa44:initialize[2]": [
+   {
+    "status": "ok",
+    "cu": 181865,
+    "v1": 297,
+    "legacy": 272,
+    "ix_data": 3,
+    "n_ix": 1
+   }
+  ],
+  "fresh-mldsa44:withdraw": [
+   {
+    "status": "ok",
+    "cu": 262733,
+    "v1": 2818,
+    "legacy": 2792,
+    "ix_data": 2447,
+    "n_ix": 3
+   }
+  ],
+  "fresh-xmss:initialize[0]": [
+   {
+    "status": "ok",
+    "cu": 6494,
+    "v1": 342,
+    "legacy": 317,
+    "ix_data": 48,
+    "n_ix": 1
+   }
+  ],
+  "fresh-xmss:withdraw": [
+   {
+    "status": "ok",
+    "cu": 40497,
+    "v1": 1444,
+    "legacy": 1418,
+    "ix_data": 1073,
+    "n_ix": 3
+   }
+  ],
+  "ed25519->falcon512:initialize[0]": [
+   {
+    "status": "ok",
+    "cu": 10982,
+    "v1": 329,
+    "legacy": 304,
+    "ix_data": 35,
+    "n_ix": 1
+   },
+   {
+    "status": "ok",
+    "cu": 2662,
+    "v1": 1321,
+    "legacy": 1297,
+    "ix_data": 1027,
+    "n_ix": 1
+   }
+  ],
+  "ed25519->falcon512:ed25519-withdraw": [
+   {
+    "status": "ok",
+    "cu": 7319,
+    "v1": 462,
+    "legacy": 435,
+    "ix_data": 91,
+    "n_ix": 3
+   }
+  ],
+  "ed25519->falcon512:migrate-only": [
+   {
+    "status": "ok",
+    "cu": 7784,
+    "v1": 523,
+    "legacy": 496,
+    "ix_data": 118,
+    "n_ix": 3
+   }
+  ],
+  "ed25519->mldsa44:initialize[0]": [
+   {
+    "status": "ok",
+    "cu": 10982,
+    "v1": 329,
+    "legacy": 304,
+    "ix_data": 35,
+    "n_ix": 1
+   },
+   {
+    "status": "ok",
+    "cu": 429206,
+    "v1": 1609,
+    "legacy": 1585,
+    "ix_data": 1315,
+    "n_ix": 1
+   }
+  ],
+  "ed25519->mldsa44:ed25519-withdraw": [
+   {
+    "status": "ok",
+    "cu": 7319,
+    "v1": 462,
+    "legacy": 435,
+    "ix_data": 91,
+    "n_ix": 3
+   }
+  ],
+  "ed25519->mldsa44:migrate-only": [
+   {
+    "status": "ok",
+    "cu": 7788,
+    "v1": 523,
+    "legacy": 496,
+    "ix_data": 118,
+    "n_ix": 3
+   }
+  ],
+  "ed25519->mldsa44:initialize[1]": [
+   {
+    "status": "ok",
+    "cu": 505442,
+    "v1": 297,
+    "legacy": 272,
+    "ix_data": 3,
+    "n_ix": 1
+   }
+  ],
+  "ed25519->mldsa44:initialize[2]": [
+   {
+    "status": "ok",
+    "cu": 180651,
+    "v1": 297,
+    "legacy": 272,
+    "ix_data": 3,
+    "n_ix": 1
+   }
+  ],
+  "ed25519->xmss:initialize[0]": [
+   {
+    "status": "ok",
+    "cu": 10982,
+    "v1": 329,
+    "legacy": 304,
+    "ix_data": 35,
+    "n_ix": 1
+   },
+   {
+    "status": "ok",
+    "cu": 2168,
+    "v1": 342,
+    "legacy": 317,
+    "ix_data": 48,
+    "n_ix": 1
+   }
+  ],
+  "ed25519->xmss:ed25519-withdraw": [
+   {
+    "status": "ok",
+    "cu": 7319,
+    "v1": 462,
+    "legacy": 435,
+    "ix_data": 91,
+    "n_ix": 3
+   }
+  ],
+  "ed25519->xmss:migrate-only": [
+   {
+    "status": "ok",
+    "cu": 7788,
+    "v1": 523,
+    "legacy": 496,
+    "ix_data": 118,
+    "n_ix": 3
+   }
+  ]
+ },
+ "info": [
+  "falcon512->mldsa44:atomic|migrate_calls|4",
+  "falcon512->mldsa44:atomic|atomic_calls_in_first_tx|4",
+  "falcon512->mldsa44:atomic|vault_lamports_before|5007797440|after|5007797440|rent_topup|0",
+  "falcon512->mldsa44:atomic|vector_account_bytes|before|1136|after|21968",
+  "falcon512->mldsa44:split|migrate_calls|4",
+  "falcon512->mldsa44:split|vault_lamports_before|5007797440|after|5007797440|rent_topup|0",
+  "falcon512->mldsa44:split|vector_account_bytes|before|1136|after|21968",
+  "falcon512->falcon512:atomic|migrate_calls|2",
+  "falcon512->falcon512:atomic|atomic_calls_in_first_tx|2",
+  "falcon512->falcon512:atomic|vault_lamports_before|5007797440|after|5007797440|rent_topup|0",
+  "falcon512->falcon512:atomic|vector_account_bytes|before|1136|after|1136",
+  "falcon512->xmss:atomic|migrate_calls|2",
+  "falcon512->xmss:atomic|atomic_calls_in_first_tx|2",
+  "falcon512->xmss:atomic|vault_lamports_before|5007797440|after|5007797440|rent_topup|0",
+  "falcon512->xmss:atomic|vector_account_bytes|before|1136|after|157",
+  "falcon512->xmss:split|migrate_calls|2",
+  "falcon512->xmss:split|vault_lamports_before|5007797440|after|5007797440|rent_topup|0",
+  "falcon512->xmss:split|vector_account_bytes|before|1136|after|157"
+ ],
+ "test_results": [
+  "ok. 10 passed; 0 failed; 0 ignored; 0 measured; 97 filtered out; finished in 15.45s"
+ ]
+}

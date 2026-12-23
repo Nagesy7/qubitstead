@@ -1,0 +1,24 @@
+[package]
+name = "winternitz-vault"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Solana Quantum Readiness Challenge 3: a one-time vault opened by a Winternitz (DKKW25 target-sum, Keccak-256) signature. Devnet only, unaudited."
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+pinocchio = { version = "0.12", default-features = false, features = ["cpi"] }
+pinocchio-system = "0.7.1"
+solana-winternitz = "0.3.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+overflow-checks = false

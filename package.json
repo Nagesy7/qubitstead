@@ -1,6 +1,6 @@
 {
   "name": "qubitstead-verify",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-dependency CLI that independently verifies the Qubitstead ($QBTSTD) Falcon-512 post-quantum vaults and Vector v3 program on Solana mainnet.",
   "license": "MIT",
   "type": "module",
@@ -34,6 +34,7 @@
   "author": "Nagesy7 <nagesy7@users.noreply.github.com>",
   "scripts": {
     "start": "node bin/qubitstead-verify.mjs",
-    "test": "node bin/qubitstead-verify.mjs --vectors"
+    "test": "node bin/qubitstead-verify.mjs --vectors",
+    "test:unit": "node --test test/qubitstead-verify.test.mjs"
   }
 }

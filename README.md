@@ -14,7 +14,25 @@ This repository lets anyone independently check what Qubitstead says it built: t
 npx github:Nagesy7/qubitstead
 ```
 
-It checks the live mainnet token mint (Token-2022, 6 decimals, 1B supply, mint/freeze authority revoked), the Vector v3 program and the SHA-256 of the deployed ELF, all 5 Falcon-512 vault PDAs (owner and size) with their balances, the Pump.fun creator vault, and the signed manifest at qubitstead.com against the pinned test vectors in [vectors/mainnet-v1.json](vectors/mainnet-v1.json). It prints a PASS/FAIL table and exits non-zero on any failure. Options: `--json`, `--rpc <url>` (or `SOLANA_RPC_URL`), `--no-site`, `--vectors` (offline self-check). It never signs or sends anything. It does not verify the Falcon-512 manifest signature itself (that needs a Falcon verifier; see `tools/`).
+It checks the live mainnet token mint (Token-2022, 6 decimals, 1B supply, mint/freeze authority revoked), the Vector v3 program and the SHA-256 of the deployed ELF, all 5 Falcon-512 vault PDAs (owner and size) with their balances, the Pump.fun BondingCurve PDA and its creator, the Pump.fun creator vault, and the signed manifest at qubitstead.com against the pinned test vectors in [vectors/mainnet-v1.json](vectors/mainnet-v1.json). It prints a PASS/FAIL table and exits non-zero on any failure. Options: `--json`, `--rpc <url>` (or `SOLANA_RPC_URL`), `--rpc-secondary <url>`, `--dual-rpc`, `--export-snapshot <path>`, `--offline-snapshot <path>`, `--no-site`, `--vectors` (offline self-check). It never signs or sends anything. It does not verify the Falcon-512 manifest signature itself (that needs a Falcon verifier; see `tools/`).
+
+### Don't trust one RPC: dual-RPC cross-check and offline snapshots
+
+```bash
+# Ask two independent public RPCs and require them to agree (default secondary: solana-rpc.publicnode.com, no API key needed)
+npx github:Nagesy7/qubitstead --dual-rpc
+npx github:Nagesy7/qubitstead --rpc https://api.mainnet-beta.solana.com --rpc-secondary https://solana-rpc.publicnode.com
+
+# Save a sealed, pinned snapshot of everything that was read (account payloads, ProgramData SHA-256, signed manifest, RPC metadata, slot, UTC time)
+npx github:Nagesy7/qubitstead --dual-rpc --export-snapshot my-snapshot.json
+
+# Replay the ENTIRE suite from a snapshot with zero network calls (works on an air-gapped machine)
+npx github:Nagesy7/qubitstead --offline-snapshot vectors/mainnet-snapshot-v1.json
+```
+
+- `--dual-rpc` / `--rpc-secondary` read the same accounts from both RPCs and fail (exit 1, with the exact differing field printed) if they disagree on any owner, executable flag, ProgramData SHA-256, mint/freeze/metadata-update authority, vault data, `bonding_curve.creator` or PDA identity. Only balances that move on their own (the Pump.fun creator vault, system PDAs, bonding-curve reserves) may drift by a slot. The two RPCs must be different hosts. If `HELIUS_API_KEY` is set, Helius is used as the default secondary; RPC URL credentials are never printed or written to a snapshot.
+- `--offline-snapshot` checks the `snapshotSha256` seal first (any 1-byte edit is rejected with exit 1), then re-runs every PDA, authority and hash check on the saved bytes. The seal detects accidental or malicious edits; it is not a signature, so pin the snapshot's hash or git commit from a source you trust. [vectors/mainnet-snapshot-v1.json](vectors/mainnet-snapshot-v1.json) is a ready-made dual-RPC snapshot of the live deployment.
+- Tests: `npm run test:unit` (`node --test`, zero dependencies; `QBTSTD_SKIP_LIVE=1` skips the live mainnet tests).
 
 Or by hand:
 
