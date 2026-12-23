@@ -8,6 +8,16 @@ This repository lets anyone independently check what Qubitstead says it built: t
 
 ## Verify it in 30 seconds
 
+**One command (Node.js 18+, zero dependencies, read-only):**
+
+```bash
+npx github:Nagesy7/qubitstead
+```
+
+It checks the live mainnet token mint (Token-2022, 6 decimals, 1B supply, mint/freeze authority revoked), the Vector v3 program and the SHA-256 of the deployed ELF, all 5 Falcon-512 vault PDAs (owner and size) with their balances, the Pump.fun creator vault, and the signed manifest at qubitstead.com against the pinned test vectors in [vectors/mainnet-v1.json](vectors/mainnet-v1.json). It prints a PASS/FAIL table and exits non-zero on any failure. Options: `--json`, `--rpc <url>` (or `SOLANA_RPC_URL`), `--no-site`, `--vectors` (offline self-check). It never signs or sends anything. It does not verify the Falcon-512 manifest signature itself (that needs a Falcon verifier; see `tools/`).
+
+Or by hand:
+
 ```bash
 solana program dump 7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8 dumped-vector.so -u mainnet-beta
 sha256sum dumped-vector.so   # expect 0ea1289dc8f6f82bd14df317e74d1b09731a8287c2f798497953f1b094187be8

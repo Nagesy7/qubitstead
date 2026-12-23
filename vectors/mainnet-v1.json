@@ -1,0 +1,121 @@
+{
+  "schema": "qubitstead-mainnet-vectors/1",
+  "network": "solana-mainnet-beta",
+  "note": "Public, deterministic expected values for qubitstead-verify. Contains no secrets. Developer-reviewed, not independently audited.",
+  "token": {
+    "mint": "2WPoQ2svfpR2rnYSp2uCRoUQTaVeonPrT4tr1rGw5vHk",
+    "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "name": "Qubitstead",
+    "symbol": "QBTSTD",
+    "decimals": 6,
+    "supplyRaw": "1000000000000000",
+    "supplyUi": "1000000000",
+    "mintAuthority": null,
+    "freezeAuthority": null
+  },
+  "program": {
+    "programId": "7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8",
+    "programData": "6JVwNcLzWPgMm8sq78FsaZwkGibPLnfR4MmuZG6U8WtZ",
+    "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "programDataHeaderBytes": 45,
+    "elfLength": 570992,
+    "elfSha256": "0ea1289dc8f6f82bd14df317e74d1b09731a8287c2f798497953f1b094187be8",
+    "hashRule": "sha256 of ProgramData bytes [45..end]; equals sha256 of 'solana program dump' output"
+  },
+  "falcon512": {
+    "publicKeyBytes": 897,
+    "publicKeySha256": "3ce8ca3aeb5daf7d81fe9926351821dd0dcd74812a8106b0aa2b109b50a21091",
+    "onChainLocation": "creator vault account data contains this 32-byte hash",
+    "manifestUrl": "https://qubitstead.com/addresses.json"
+  },
+  "vaults": [
+    {
+      "id": "creatorFeeVault",
+      "manifestKey": "falcon512Vault",
+      "label": "Creator Fee Vault",
+      "splitBps": null,
+      "vaultPda": "7QbtYeMNzftEKeRGcRHgryqGfbBj4LdXhwNeQkdDtRoD",
+      "systemPda": "m5bm2fNusktCZp6JazAC5UBVjTWAcFtDBsmXAp5vEVH",
+      "vaultAccountOwner": "7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8",
+      "vaultAccountDataLength": 1100
+    },
+    {
+      "id": "quantumHeistVault",
+      "manifestKey": "quantumHeistVault",
+      "label": "Quantum Heist",
+      "splitBps": 3500,
+      "vaultPda": "6yLnvZin3EFE5UrDDXzgAAtk2Go6jEQKj6UgKnFRqX8J",
+      "systemPda": "2fkucWMR2ZasFqSr819qtThFcdeGd6oJuz4EqDMR8Ghn",
+      "vaultAccountOwner": "7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8",
+      "vaultAccountDataLength": 1100
+    },
+    {
+      "id": "trainingVault",
+      "manifestKey": "trainingVault",
+      "label": "Training Vault",
+      "splitBps": 1500,
+      "vaultPda": "2robpNSSn1CCLTZCvsngAtLpC1GYgDYt4YacemXwro5n",
+      "systemPda": "9x3CrEfLeatRX56ftB2bZCKJjhN5Ut1dgugnWBkuGuen",
+      "vaultAccountOwner": "7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8",
+      "vaultAccountDataLength": 1100
+    },
+    {
+      "id": "bugBountyVault",
+      "manifestKey": "bugBountyVault",
+      "label": "Bug Bounty",
+      "splitBps": 2000,
+      "vaultPda": "DTFxPpXTAKSnsQHafQecxQWAvVBNetanG9BMkYaAUHRG",
+      "systemPda": "3W326vC37vRjgzYNHEEJF7yX2oURa1TuerhRz8maTX8i",
+      "vaultAccountOwner": "7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8",
+      "vaultAccountDataLength": 1100
+    },
+    {
+      "id": "reserveVault",
+      "manifestKey": "reserveVault",
+      "label": "Offline Reserve",
+      "splitBps": 1000,
+      "vaultPda": "Bxn3SKTKVda4fxSGqs9tvn1jtxaVUZTmQ5WDKuDjZ85g",
+      "systemPda": "Dcjo9gJTt9ynoB1nhxWoobTPumWZBuCW8S3o5R84neZG",
+      "vaultAccountOwner": "7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8",
+      "vaultAccountDataLength": 1100
+    }
+  ],
+  "feeSplit": {
+    "note": "Fortnightly split of creator fees (bps sum to 10000)",
+    "bps": {
+      "quantumHeistVault": 3500,
+      "trainingVault": 1500,
+      "bugBountyVault": 2000,
+      "buildAndRunningCosts": 2000,
+      "reserveVault": 1000
+    }
+  },
+  "pumpfunCreatorVault": {
+    "address": "FcUENguPhGTyDSdFstvmDvMoqgHUufm4ZL5CWfueynxW",
+    "owner": "11111111111111111111111111111111"
+  },
+  "knownAnswers": {
+    "sha256_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "sha256_empty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "base58DecodeHex": {
+      "tokenMint": "16634f74c2baebef63fd7d040d2290d7f054cf8ce5552edf0dbfe91595b5c7df",
+      "vectorProgram": "63b647a1c287626dfd5e212defd8ac57d804cb4fa9d6f89a06ccc58a41a71247",
+      "vectorProgramData": "4ec6072fe13dac8233a0531ceafe9f0c6bd6284fcc7874ed8c5d916c7c342e6a",
+      "pumpfunCreatorVault": "d919bc296e76d60ca1033bf77cf282ae37f77cae4df5243252b91c45254e2977",
+      "creatorWsolAta": "d3e4199b684d59839b18d9583dfc966c7f833e12eb3320556b6612164cac7852",
+      "token2022Program": "06ddf6e1ee758fde18425dbce46ccddab61afc4d83b90d27febdf928d8a18bfc",
+      "upgradeableLoader": "02a8f6914e88a1b0e210153ef763ae2b00c2b93d16c124d2c0537a1004800000",
+      "systemProgram": "0000000000000000000000000000000000000000000000000000000000000000",
+      "creatorFeeVault.vaultPda": "5f31edd0a512db8cd097dcfb0ef950766e4a9e8bba268231426ad54a60f14050",
+      "creatorFeeVault.systemPda": "0b4ac18bc2b9d216164e9224bb2fb7c2b76476ef59dd7ecb205507f1e06a5364",
+      "quantumHeistVault.vaultPda": "58b956ad562e17036dea33cf40ee5dbf555d08ba019d14e74de14eeaa5e43adf",
+      "quantumHeistVault.systemPda": "18c96751fbf9f36ed8c7e9dc472f922c7c9447e104893cd081b982f097382171",
+      "trainingVault.vaultPda": "1b9dd67284e0eac4e94ff196a1fcd11a4ebddbfbfc52a819f9157a9c92d261d5",
+      "trainingVault.systemPda": "84f6eeabdd17f23cd8a6e81df03c517ba8a6f647e73e7afb5c1bec7f56f91f57",
+      "bugBountyVault.vaultPda": "b90640ff0a5fa4b66c080856bf3580204fae532cf2e2b8c934e4d84668a9fe67",
+      "bugBountyVault.systemPda": "2527800d8ddc8fad59398cde785d6d2295e9607f5a9aa38e5124301779aad0d7",
+      "reserveVault.vaultPda": "a2debe304dbf724f56295ecc86679e1346d77ced80c0286d76e3761cc0f1522b",
+      "reserveVault.systemPda": "bb73f5ee43e2d117cc0403c209eb61626614dabe53a4627577741a689a20531b"
+    }
+  }
+}
