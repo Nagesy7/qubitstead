@@ -1,0 +1,197 @@
+# Qubitstead ($QBTSTD) — public release pack
+
+**Live on Solana mainnet since 23 Dec 2026. Developer-reviewed, not independently audited.**
+
+Site: [qubitstead.com](https://qubitstead.com) · Watch: [qubitstead.com/watch](https://qubitstead.com/watch) · Addresses: [qubitstead.com/addresses](https://qubitstead.com/addresses) · X: [@qubitstead](https://x.com/qubitstead) · Telegram: [t.me/Qubitstead](https://t.me/Qubitstead)
+
+This repository lets anyone independently check what Qubitstead says it built: the pinned patch, the build recipe, the expected binary hash, the verifier tooling and the rules.
+
+## Verify it in 30 seconds
+
+```bash
+solana program dump 7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8 dumped-vector.so -u mainnet-beta
+sha256sum dumped-vector.so   # expect 0ea1289dc8f6f82bd14df317e74d1b09731a8287c2f798497953f1b094187be8
+```
+
+The hash of the deployed program (ProgramData `6JVwNcLzWPgMm8sq78FsaZwkGibPLnfR4MmuZG6U8WtZ`) matches the pinned build below. Reproduce the build yourself in [Reproduce and verify](#reproduce-and-verify-vectorso).
+
+## What is post-quantum, and what is not
+
+| Part | Post-quantum? |
+|---|---|
+| Vector vaults on Solana mainnet (Creator Fee Vault, Quantum Heist, Training, Bug Bounty, Offline Reserve): withdrawals need a **Falcon-512** signature, verified on-chain by the program | **Yes** |
+| XMSS hash-based backup key for the vaults | Yes, but the backup vault is [not created yet](https://qubitstead.com/addresses) |
+| The $QBTSTD token itself (SPL token transfers, holder wallets) | **No.** Ordinary Solana Ed25519 signatures |
+| Solana's base transaction signatures and fee payer | **No** |
+| The temporary upgrade authority, the build-costs wallet and users' own wallets | **No.** Ordinary Ed25519 keys |
+
+Wording we hold ourselves to: **"PQ-hardened, never quantum-proof."** The token is a normal token. The vault is the experiment.
+
+## Mainnet addresses (checked against the chain)
+
+| Item | Address |
+|---|---|
+| Token mint ($QBTSTD, 1,000,000,000 supply, 6 decimals; mint and freeze authority revoked) | `2WPoQ2svfpR2rnYSp2uCRoUQTaVeonPrT4tr1rGw5vHk` |
+| Vector v3 program | `7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8` |
+| ProgramData | `6JVwNcLzWPgMm8sq78FsaZwkGibPLnfR4MmuZG6U8WtZ` |
+| Creator Fee Vault (100% inflow) | vault PDA `7QbtYeMNzftEKeRGcRHgryqGfbBj4LdXhwNeQkdDtRoD`, system PDA (the coin's creator on pump.fun) `m5bm2fNusktCZp6JazAC5UBVjTWAcFtDBsmXAp5vEVH` |
+| Quantum Heist (35%) | vault PDA `6yLnvZin3EFE5UrDDXzgAAtk2Go6jEQKj6UgKnFRqX8J`, system PDA `2fkucWMR2ZasFqSr819qtThFcdeGd6oJuz4EqDMR8Ghn` |
+| Training Vault (15%) | vault PDA `2robpNSSn1CCLTZCvsngAtLpC1GYgDYt4YacemXwro5n`, system PDA `9x3CrEfLeatRX56ftB2bZCKJjhN5Ut1dgugnWBkuGuen` |
+| Bug Bounty (20%) | vault PDA `DTFxPpXTAKSnsQHafQecxQWAvVBNetanG9BMkYaAUHRG`, system PDA `3W326vC37vRjgzYNHEEJF7yX2oURa1TuerhRz8maTX8i` |
+| Offline Reserve (10%) | vault PDA `Bxn3SKTKVda4fxSGqs9tvn1jtxaVUZTmQ5WDKuDjZ85g`, system PDA `Dcjo9gJTt9ynoB1nhxWoobTPumWZBuCW8S3o5R84neZG` |
+| Signed manifest fingerprint (SHA-256 of the creator vault's Falcon-512 public key) | `3ce8ca3aeb5daf7d81fe9926351821dd0dcd74812a8106b0aa2b109b50a21091` |
+
+The website's [addresses.json](https://qubitstead.com/addresses) is signed with the creator vault's Falcon-512 key. Never trust an address that is not on the official Addresses page or in this table.
+
+## What Qubitstead is
+
+Most Solana wallets sign with Ed25519 keys that a large enough quantum computer could one day break.
+Qubitstead is a Solana experiment: the coin's creator fees on pump.fun go into a **quantum-safe creator vault**
+built on [Blueshift Vector](https://github.com/blueshift-gg/vector), which only opens with post-quantum
+signatures: **Falcon-512**, with an **XMSS** hash-based backup. The vault is the coin's creator, so creator fees can only be claimed into the vault.
+
+Every two weeks, one public Falcon-512-signed transaction splits the fees:
+
+| Share | Destination | Protection |
+|---|---|---|
+| 35% | Quantum Heist vault (open cryptographic challenge, see [docs/HEIST_RULES.md](docs/HEIST_RULES.md)) | own Falcon-512 vault |
+| 15% | Training Vault (public live testing and education) | own Falcon-512 vault |
+| 20% | Bug bounty vault (see [docs/HEIST_RULES.md](docs/HEIST_RULES.md)) | own Falcon-512 vault |
+| 20% | Build and running costs; first savings goal is an independent security audit (a goal, not a promise) | plain dedicated wallet, **not** quantum-safe |
+| 10% | Reserve, kept offline and cold | own Falcon-512 vault |
+
+- **Dev bag:** about 2% of supply, to be locked on Streamflow with a **3-month cliff, then 12-month linear monthly vesting**. The lock link is not published yet; check the Addresses page.
+- **Contact:** X [@qubitstead](https://x.com/qubitstead), Telegram [t.me/Qubitstead](https://t.me/Qubitstead), or [@AusTraderNSW](https://x.com/AusTraderNSW).
+
+## Audit status and upgrade policy
+
+- **Developer-reviewed, not independently audited.** Prosper 33 commits to commissioning an independent third-party audit once the **150 SOL audit-fund target** is reached. Funding pace and audit findings are not guaranteed, and we will publish what an audit finds, good or bad.
+- **Upgrade policy: Option B (locked 23 Dec 2026).** The program is live with a **temporary upgrade authority**, used only for critical security fixes. Until it is burned, that key *can* replace the program's code, and it is an ordinary Ed25519 key. It is burned publicly with `solana program set-upgrade-authority 7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8 --final` **90 days after launch or when the independent audit is complete, whichever comes first**, with no extensions. **The burn has not happened yet.** See [docs/UPGRADE_POLICY.md](docs/UPGRADE_POLICY.md).
+
+## Required public disclosures
+
+These disclosures are published on the website, the pinned post and here. Please read them before relying on anything.
+
+1. **Developer-reviewed, not independently audited.**
+   An outside crypto review has not been done yet. See the audit commitment above. The audit fund is a goal, not a promise.
+
+2. **New, unaudited signatures with a hard limit per key (audit finding #9).**
+   The XMSS backup uses one-time signatures. Each key can sign at most 256 times, and reusing one would weaken it. Our signer switches to a fresh key at signature 254. It never wraps around or silently reuses an old one; if it can't rotate safely, it refuses to sign. These post-quantum schemes and their settings (including shorter 23-byte hashes) are new and have not been independently audited.
+   *Note:* the 256-signature guard and rotation are enforced by our client-side signer, not by the chain. A different client, or a restored old backup, is not stopped by it.
+
+3. **Vault re-creation resets the count (audit finding #2).**
+   If a vault is ever closed and re-made, its used-signature count starts again from zero. Our signer blocks reusing a key, but the chain itself doesn't.
+   *Applies to XMSS:* closing and recreating an XMSS vault resets the on-chain used-leaf counter to 0, and anyone can re-create the same address. Treat a closed or drained XMSS key as burned.
+
+Also disclosed: Solana's base transaction signatures, the fee payer, the temporary upgrade authority, the build-costs wallet, the token and users' own wallets all use ordinary (classical) keys.
+
+### Security scans run (not an audit)
+
+Automated scans on 13 Dec 2026: Sec3 X-Ray (ran but could not read this code style; inconclusive, not counted as a pass), Auditware Radar (29 flags reviewed, none real issues), cargo-audit and bun audit (issues only in test or off-chain tooling, none in the deployed program), Clippy (no code warnings). Automated scans are not an audit.
+
+## What is pinned
+
+| Item | Value |
+|---|---|
+| Upstream | Blueshift Vector, commit [`4b31a5dab4fe52555e84c19fc89f53c31f3a1c5a`](https://github.com/blueshift-gg/vector/commit/4b31a5dab4fe52555e84c19fc89f53c31f3a1c5a) |
+| Patch | [patches/vector-v3-patch.diff](patches/vector-v3-patch.diff) |
+| Build | `cargo build-sbf --arch v3 --manifest-path programs/vector/Cargo.toml` |
+| Toolchain used | Agave / solana-cli 4.4.1 (the version Vector's CI uses), cargo-build-sbf 4.5.0, platform-tools **v1.57** (SBF Rust 1.95.0) |
+| `vector.so` size | 570,992 bytes |
+| `vector.so` SHA-256 | `0ea1289dc8f6f82bd14df317e74d1b09731a8287c2f798497953f1b094187be8` |
+| Mainnet program ID | `7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8` |
+
+The binary itself is **not** committed here, to keep the repository text-only. Anyone can dump the
+on-chain program and compare:
+
+```bash
+solana program dump 7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8 dumped-vector.so -u mainnet-beta
+sha256sum dumped-vector.so   # expect 0ea1289dc8f6f82bd14df317e74d1b09731a8287c2f798497953f1b094187be8
+```
+
+### What the patch changes (the entire delta from upstream)
+
+The binary is **not** byte-identical to upstream `4b31a5d`. The patch:
+- enables `static-syscalls` on `solana-nostd-sha256`, `solana-nostd-keccak`, `solana-winternitz` and `solana-secp256k1`, because mainnet SIMD-0500 disables deploying SBPF v0–v2 programs;
+- vendors `brine-ed25519 0.7.0` (`vendor/brine-ed25519`) with **one function changed** to call `sol_curve_multiscalar_mul` at its static syscall ID (`0x60a40880`);
+- changes `declare_id!` (and the SDK `PROGRAM_ID`) to the mainnet program ID `7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8`;
+- updates `Cargo.lock`, and moves the off-chain SDK to `@noble/post-quantum ^0.8.0`.
+
+Please review this diff first.
+
+## Reproduce and verify `vector.so`
+
+```bash
+# 1. Upstream source at the pinned commit
+git clone https://github.com/blueshift-gg/vector.git
+cd vector
+git checkout 4b31a5dab4fe52555e84c19fc89f53c31f3a1c5a
+
+# 2. Vendor pristine brine-ed25519 0.7.0 from crates.io (the patch then modifies two of its files)
+cargo fetch
+mkdir -p vendor
+cp -r "$(ls -d ~/.cargo/registry/src/*/brine-ed25519-0.7.0 | head -1)" vendor/brine-ed25519
+chmod -R u+w vendor/brine-ed25519
+
+# 3. Apply the Qubitstead patch (check its hash first, from the release folder: sha256sum -c CHECKSUMS.sha256)
+patch -p1 < /path/to/qubitstead-release/patches/vector-v3-patch.diff
+
+# 4. Build with platform-tools v1.57 (Agave 4.4.1)
+cargo build-sbf --arch v3 --manifest-path programs/vector/Cargo.toml
+rm -f target/deploy/vector-keypair.json     # auto-generated build keypair; not needed, never publish it
+ls -l target/deploy/vector.so               # expect 570992 bytes
+sha256sum target/deploy/vector.so           # expect 0ea1289dc8f6f82bd14df317e74d1b09731a8287c2f798497953f1b094187be8
+```
+
+Check the files in this pack, from the root of this repository:
+
+```bash
+sha256sum -c CHECKSUMS.sha256 --ignore-missing
+./scripts/check-release-clean.sh
+```
+
+This procedure was re-run from scratch on 23 Dec 2026 (Sydney time), starting from a `git archive` of upstream
+`4b31a5d` plus pristine `brine-ed25519 0.7.0`, and produced a byte-identical `vector.so` (570,992 bytes) with the
+pinned SHA-256. A different platform-tools version may produce a different hash; use v1.57.
+
+## Verify a birth record
+
+Qubitstead will publish a **birth record** (not published yet; the token launched before it was signed, and the website says so): a canonical JSON record (token mint, creator vault PDA, program ID,
+program SHA-256, Falcon-512 public-key hash, the 35/15/20/20/10 split and the upgrade-authority policy), signed with
+Falcon-512 and optionally timestamped with OpenTimestamps.
+
+```bash
+cd tools
+node verify-birth-record.mjs birth-record.json                    # exit 0 and VERIFIED only if every check passes
+node verify-birth-record.mjs birth-record.json proof.ots          # also checks the .ots digest
+```
+
+The verifier also checks `<name>.canonical.json` next to the record if present, so `sha256sum` of that file must equal
+`record_sha256`. It needs Node 18+ and makes no network requests. Its dependencies (`@noble/hashes` 1.8.2 and
+`@noble/post-quantum` 0.6.1, both MIT, plus their `@noble` dependencies) are vendored unmodified in `tools/node_modules/`,
+so no `npm install` is needed. `tools/lib.mjs` holds the shared verification helpers.
+
+Checks performed: record digest equals `record_sha256`; public-key SHA-256 matches the record and envelope; signed-message
+domain is `qubitstead-birth-record-v1:`; the Falcon-512 signature verifies; the split is 35/15/20/20/10; the dry-run flag is consistent.
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| [README.md](README.md) | This file |
+| [CHECKSUMS.sha256](CHECKSUMS.sha256) | SHA-256 of `vector.so`, the patch and the verifier |
+| [patches/vector-v3-patch.diff](patches/vector-v3-patch.diff) | Exact diff from upstream Vector `4b31a5d` |
+| [tools/verify-birth-record.mjs](tools/verify-birth-record.mjs) | Birth-record verifier |
+| [docs/AUDIT_READINESS.md](docs/AUDIT_READINESS.md) | Handoff notes for an independent auditor |
+| [docs/UPGRADE_POLICY.md](docs/UPGRADE_POLICY.md) | **Locked (23 Dec 2026)**: Option B, temporary upgrade authority, burned at 90 days post-launch or audit completion, whichever comes first |
+| [docs/HEIST_RULES.md](docs/HEIST_RULES.md) | **Locked (23 Dec 2026)**: Quantum Heist (35%) and bug bounty (20%) rules; the Heist vault must be swept on-chain to win it |
+| [scripts/check-release-clean.sh](scripts/check-release-clean.sh) | Scans this pack for secrets and local paths, and checks checksums |
+
+## Licence
+
+Blueshift Vector is MIT-licensed (Copyright (c) 2026 Blueshift Labs Limited). The vendored `@noble/*` packages are MIT-licensed.
+Qubitstead's own additions are provided for verification and review.
+
+---
+Qubitstead is an experiment. Developer-reviewed, not independently audited. General education, not financial advice.
+Nothing here promises any future token value.

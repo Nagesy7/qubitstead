@@ -1,0 +1,177 @@
+# Qubitstead mainnet build: changes vs Blueshift Vector @ 4b31a5d (mainnet-build/vector). Generated 2026-12-13 14:00 AEDT
+# Build: cargo build-sbf --arch v3 --manifest-path programs/vector/Cargo.toml
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -26,15 +26,15 @@
+ solana-address = "2.6.0"
+ solana-instruction = "3.4.0"
+ solana-pubkey = "4.2.0"
+-solana-nostd-sha256 = "0.2.0"
+-solana-nostd-keccak = "0.2.0"
++solana-nostd-sha256 = { version = "0.2.0", features = ["static-syscalls"] }
++solana-nostd-keccak = { version = "0.2.0", features = ["static-syscalls"] }
+ pinocchio-system = "0.6.1"
+-brine-ed25519 = { version = "0.7.0", features = ["fast-sha512"] }
++brine-ed25519 = { version = "0.7.0", features = ["fast-sha512", "static-syscalls"] }
+ solana-falcon512 = "0.2.1"
+ solana-ml-dsa = "0.1.0"
+-solana-winternitz = { version = "0.3.0", default-features = false }
++solana-winternitz = { version = "0.3.0", default-features = false, features = ["static-syscalls"] }
+ solana-xmss = { version = "0.1.0", default-features = false }
+-solana-secp256k1 = "0.2.1"
++solana-secp256k1 = { version = "0.2.1", features = ["static-syscalls"] }
+ solana-secp256k1-ecdsa = { version = "0.2.0", default-features = false, features = ["sha256"] }
+ [profile.release]
+ overflow-checks = true
+@@ -69,3 +69,6 @@
+ # Code for the on-chain build is behind `target_os = "solana"`.
+ unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
+ 
++# SBPF v3 (mainnet SIMD-0500): brine-ed25519 0.7.0 has no static-syscalls option; vendored with a one-function patch.
++[patch.crates-io]
++brine-ed25519 = { path = "vendor/brine-ed25519" }
+--- a/programs/vector/src/lib.rs
++++ b/programs/vector/src/lib.rs
+@@ -25,7 +25,7 @@
+ #[cfg(not(feature = "no-entrypoint"))]
+ pinocchio::nostd_panic_handler!();
+ 
+-declare_id!("vectorcLBXJ2TuoKuUygkEi6FWqvBnbHDEDWoYamfjV");
++declare_id!("7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8");
+ 
+ pub fn process_instruction(
+     _program_id: &Address,
+--- a/sdk/ts/src/scheme.ts
++++ b/sdk/ts/src/scheme.ts
+@@ -17,7 +17,7 @@
+ export const INITIALIZE_NONCE_DISCRIMINATOR = 5;
+ 
+ /** The Vector program: one program for every signing scheme. */
+-export const PROGRAM_ID = new PublicKey("vectorcLBXJ2TuoKuUygkEi6FWqvBnbHDEDWoYamfjV");
++export const PROGRAM_ID = new PublicKey("7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8");
+ 
+ /**
+  * The program's own errors, as `ProgramError::Custom(code)`; every other
+--- a/sdk/ts/package.json
++++ b/sdk/ts/package.json
+@@ -75,7 +75,7 @@
+     "@blueshift-gg/solana-xmss": "^0.1.0",
+     "@noble/curves": "^1.8.0",
+     "@noble/hashes": "^1.7.0",
+-    "@noble/post-quantum": "^0.6.1"
++    "@noble/post-quantum": "^0.8.0"
+   },
+   "peerDependencies": {
+     "@solana/web3.js": "^3.2.1"
+--- a/package.json
++++ b/package.json
+@@ -14,7 +14,7 @@
+     "@solana/spl-token": "^0.4.0",
+     "@solana/web3.js": "^3.2.1",
+     "@types/node": "^22.0.0",
+-    "typescript": "^5.4.0",
++    "typescript": "^5.7.0",
+     "vitest": "^4.1.11"
+   }
+ }
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -487,8 +487,6 @@
+ [[package]]
+ name = "brine-ed25519"
+ version = "0.7.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "536f8bb9c3ff933cec479bc6e2e109326aa0740a1bb24ac6064d142f85ae6195"
+ dependencies = [
+  "curve25519-dalek",
+  "sha2 0.10.9",
+@@ -579,9 +577,9 @@
+ 
+ [[package]]
+ name = "cmov"
+-version = "0.5.3"
++version = "0.5.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3f88a43d011fc4a6876cb7344703e297c71dda42494fee094d5f7c76bf13f746"
++checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+ 
+ [[package]]
+ name = "colorchoice"
+@@ -658,9 +656,9 @@
+ 
+ [[package]]
+ name = "crypto-bigint"
+-version = "0.7.3"
++version = "0.7.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "42a0d26b245348befa0c121944541476763dcc46ede886c88f9d12e1697d27c3"
++checksum = "c20ddcb723ddbfd26159cd407e040dcfd3b07b1021a0d9548a8a63d3bdd47ddd"
+ dependencies = [
+  "cpubits",
+  "ctutils",
+@@ -688,9 +686,9 @@
+ 
+ [[package]]
+ name = "ctutils"
+-version = "0.4.2"
++version = "0.4.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7d5515a3834141de9eafb9717ad39eea8247b5674e6066c404e8c4b365d2a29e"
++checksum = "46e5308b8efe0682b61acf9a49226e64aadfad52dfe9d6e21566550b0bc3ae13"
+ dependencies = [
+  "cmov",
+ ]
+@@ -2948,7 +2946,7 @@
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0675ad548c832e19f920da37e088b5840426a531e633636b9bc6842fa0faf6b0"
+ dependencies = [
+- "crypto-bigint 0.7.3",
++ "crypto-bigint 0.7.12",
+  "solana-nostd-secp256k1-recover",
+  "solana-program-error",
+ ]
+# vendored crate: vendor/brine-ed25519 = brine-ed25519 0.7.0 from crates.io plus:
+--- a/vendor/brine-ed25519/Cargo.toml
++++ b/vendor/brine-ed25519/Cargo.toml
+@@ -39,6 +39,7 @@
+ 
+ [features]
+ fast-sha512 = []
++static-syscalls = []
+ 
+ [lib]
+ name = "brine_ed25519"
+--- a/vendor/brine-ed25519/src/curve.rs
++++ b/vendor/brine-ed25519/src/curve.rs
+@@ -34,6 +34,7 @@
+ mod imp {
+     const CURVE25519_EDWARDS: u64 = 0;
+ 
++    #[cfg(not(any(target_feature = "static-syscalls", feature = "static-syscalls")))]
+     extern "C" {
+         fn sol_curve_multiscalar_mul(
+             curve_id: u64,
+@@ -44,6 +45,22 @@
+         ) -> u64;
+     }
+ 
++    // SBPF v3: syscalls are called at the murmur3_32 hash of their name (as solana-define-syscall does).
++    #[cfg(any(target_feature = "static-syscalls", feature = "static-syscalls"))]
++    #[inline(always)]
++    unsafe fn sol_curve_multiscalar_mul(
++        curve_id: u64,
++        scalars_addr: *const u8,
++        points_addr: *const u8,
++        points_len: u64,
++        result_point_addr: *mut u8,
++    ) -> u64 {
++        // murmur3_32(b"sol_curve_multiscalar_mul", 0)
++        const ID: usize = 0x60a40880;
++        let f: extern "C" fn(u64, *const u8, *const u8, u64, *mut u8) -> u64 = core::mem::transmute(ID);
++        f(curve_id, scalars_addr, points_addr, points_len, result_point_addr)
++    }
++
+     #[inline(always)]
+     pub(crate) fn multiscalar_multiply_edwards(
+         scalars: &[[u8; 32]],
+# bun.lock regenerated by bun install (noble 0.6.1 -> 0.8.0, @noble/curves+hashes 2.5.0); not shown
