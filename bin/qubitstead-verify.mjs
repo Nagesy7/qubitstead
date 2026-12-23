@@ -5,7 +5,9 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 
-const VERSION = "1.1.0";
+import { parseCuNumber, runCuMode } from "./cu-gate.mjs";
+
+const VERSION = "1.2.0";
 const DEFAULT_RPC = "https://api.mainnet-beta.solana.com";
 const DEFAULT_RPC_SECONDARY = "https://solana-rpc.publicnode.com"; // keyless, independent of the default primary
 const SITE_URL = "https://qubitstead.com/addresses.json";
@@ -25,14 +27,31 @@ Usage: qubitstead-verify [options]
   --offline-snapshot <path> replay the entire suite from a snapshot with zero network calls
   --vectors                 offline self-check of vectors/mainnet-v1.json and built-in primitives (no network)
   --no-site                 skip fetching ${SITE_URL}
+
+CI compute-unit (CU) budget / regression gate (offline unless --tx is used):
+  --max-cu <n>              fail (exit 2) if any checked entry consumed more than <n> CU
+  --cu-report <path>        CU measurements to check: a JSON entry, array, { entries: [...] }, a saved
+  --receipt <path>          getTransaction response, or an Edgenet receipts file (alias: --receipt)
+  --baseline <path>         compare against a saved baseline JSON; fail (exit 2) if any entry regressed
+                            by more than --max-cu-delta (entries are matched by name)
+  --max-cu-delta <n>        tolerated CU increase over the baseline (default 0)
+  --write-baseline <path>   save the current measurements as a baseline JSON for CI
+  --tx <signature>          live: read meta.computeUnitsConsumed of a finalized tx from --rpc and gate it
+  With no --cu-report/--tx, the bundled Edgenet benchmarks (vectors/cu-benchmarks-v1.json: Falcon-512
+  151,393 / 151,465 CU, ML-DSA-44 197,133 / 197,017 / 197,340 CU) are checked. --vectors runs the
+  8 offline vector checks first, then the CU gate on those benchmarks.
   -h, --help                show this help
   -v, --version             show version
-Exit codes: 0 all checks passed, 1 a check failed (incl. RPC disagreement or snapshot tamper), 2 usage or network error.`;
+Exit codes: 0 all checks passed, 1 a check failed (incl. RPC disagreement or snapshot tamper), 2 usage or network error.
+CU gate exit codes: 0 pass, 1 verification failure / invalid input file / baseline entry missing / failed tx,
+                    2 CU budget exceeded or baseline regression (also usage or RPC error).`;
 
 // ---------- args ----------
 const argv = process.argv.slice(2);
 const opts = { json: false, rpc: process.env.SOLANA_RPC_URL || DEFAULT_RPC, rpcSecondary: null, dual: false, vectors: false, site: true, exportSnapshot: null, offlineSnapshot: null };
 const explicit = new Set();
+const cu = { maxCu: null, report: null, baseline: null, maxCuDelta: null, writeBaseline: null, tx: null, used: false };
+const cuNum = (flag, raw, o) => { const r = parseCuNumber(flag, raw, o); if (r.error) usage(r.error); cu.used = true; return r.value; };
 function takeValue(name, i, inline) {
   const v = inline !== undefined ? inline : argv[i + 1];
   if (!v || (inline === undefined && v.startsWith("--"))) usage(name + " needs a value");
@@ -51,6 +70,12 @@ for (let i = 0; i < argv.length; i++) {
   else if (flag === "--rpc-secondary") { opts.rpcSecondary = val("--rpc-secondary"); opts.dual = true; }
   else if (flag === "--export-snapshot") { opts.exportSnapshot = val("--export-snapshot"); }
   else if (flag === "--offline-snapshot") { opts.offlineSnapshot = val("--offline-snapshot"); }
+  else if (flag === "--max-cu") { cu.maxCu = cuNum("--max-cu", val("--max-cu"), { allowZero: false }); }
+  else if (flag === "--cu-report" || flag === "--receipt") { cu.report = val(flag); cu.used = true; }
+  else if (flag === "--baseline") { cu.baseline = val("--baseline"); cu.used = true; }
+  else if (flag === "--max-cu-delta") { cu.maxCuDelta = cuNum("--max-cu-delta", val("--max-cu-delta")); }
+  else if (flag === "--write-baseline") { cu.writeBaseline = val("--write-baseline"); cu.used = true; }
+  else if (flag === "--tx") { cu.tx = val("--tx"); cu.used = true; }
   else if (a === "-h" || a === "--help") { console.log(HELP); process.exit(0); }
   else if (a === "-v" || a === "--version") { console.log(VERSION); process.exit(0); }
   else usage("unknown option " + a);
@@ -59,6 +84,14 @@ function usage(msg) { console.error(msg + "\n\n" + HELP); process.exit(2); }
 if (opts.offlineSnapshot) {
   const bad = ["--rpc", "--rpc-secondary", "--dual-rpc", "--export-snapshot", "--vectors"].filter((f) => explicit.has(f) || (f === "--export-snapshot" && opts.exportSnapshot));
   if (bad.length) usage("--offline-snapshot makes zero network calls and cannot be combined with " + bad.join(", "));
+}
+if (cu.used) {
+  if (cu.maxCuDelta !== null && !cu.baseline) usage("--max-cu-delta needs --baseline <path>");
+  if (cu.maxCu === null && !cu.baseline && !cu.writeBaseline) usage("CU gate needs at least one of --max-cu, --baseline or --write-baseline");
+  if (cu.maxCuDelta === null) cu.maxCuDelta = 0;
+  const bad = ["--offline-snapshot", "--export-snapshot", "--dual-rpc", "--rpc-secondary"].filter((f) => explicit.has(f) || (f === "--offline-snapshot" && opts.offlineSnapshot) || (f === "--export-snapshot" && opts.exportSnapshot));
+  if (bad.length) usage("the CU gate cannot be combined with " + bad.join(", "));
+  if (explicit.has("--rpc") && !cu.tx) usage("--rpc is only used by the CU gate together with --tx <signature>");
 }
 if (opts.exportSnapshot && opts.vectors) usage("--export-snapshot needs a live run (cannot be combined with --vectors)");
 if (opts.dual && !opts.rpcSecondary) {
@@ -277,6 +310,13 @@ function parseMint(d) {
   return m;
 }
 
+// Format a raw token amount (BigInt) with `decimals` places, trailing zeros trimmed, thousands separators.
+function fmtUnits(raw, decimals) {
+  const base = 10n ** BigInt(decimals), whole = (raw / base).toLocaleString("en-US");
+  const frac = decimals ? (raw % base).toString().padStart(decimals, "0").replace(/0+$/, "") : "";
+  return frac ? whole + "." + frac : whole;
+}
+
 async function checkMint() {
   const g = "token", T = V.token;
   const a = account(T.mint);
@@ -285,7 +325,9 @@ async function checkMint() {
   add(g, "owned by Token-2022 program", a.owner === T.owner, a.owner);
   const m = parseMint(a.data);
   add(g, "initialized mint, 6 decimals", m.initialized && m.decimals === T.decimals, "decimals=" + m.decimals);
-  add(g, "supply = 1,000,000,000", m.supply === T.supplyRaw, (Number(m.supply) / 10 ** m.decimals).toLocaleString("en-US"));
+  // Non-inflationary supply cap: $QBTSTD launched with 1,000,000,000 and on-chain burns only reduce it (mint authority revoked).
+  const cap = BigInt(T.supplyRaw), cur = BigInt(m.supply), burned = cap > cur ? cap - cur : 0n;
+  add(g, "0 < supply <= 1,000,000,000 (non-inflationary cap)", cur > 0n && cur <= cap, "current supply " + fmtUnits(cur, m.decimals) + "; burned " + fmtUnits(burned, m.decimals) + " (cap " + fmtUnits(cap, m.decimals) + ")");
   add(g, "mint authority revoked", m.mintAuthority === null, String(m.mintAuthority));
   add(g, "freeze authority revoked", m.freezeAuthority === null, String(m.freezeAuthority));
   add(g, "on-chain metadata name/symbol", !!m.meta && m.meta.name === T.name && m.meta.symbol === T.symbol && m.meta.mint === T.mint, m.meta ? m.meta.name + " / " + m.meta.symbol : "missing");
@@ -485,8 +527,10 @@ function replayCapturedConsensus(plan, snap) {
 // ---------- run ----------
 let fatal = null, stop = false, exportInfo = null, snapMeta = null, dualMeta = null;
 try {
-  const plan = buildPlan();
-  if (opts.offlineSnapshot) {
+  const plan = cu.used ? [] : buildPlan();
+  if (cu.used && !opts.vectors) {
+    // CU gate without --vectors: no deployment checks, no network unless --tx
+  } else if (opts.offlineSnapshot) {
     globalThis.fetch = () => { throw new Error("network access is disabled in --offline-snapshot mode"); };
     const snap = openSnapshot(opts.offlineSnapshot);
     if (!snap) stop = true;
@@ -528,6 +572,10 @@ if (!fatal && !stop && !opts.vectors && !opts.offlineSnapshot && opts.exportSnap
       info("snapshot", "exported", opts.exportSnapshot + "  snapshotSha256=" + snap.snapshotSha256);
     } catch (e) { fatal = e; }
   }
+}
+if (cu.used) {
+  const code = await runCuMode(cu, { version: VERSION, json: opts.json, vectors: opts.vectors, vectorResults: results, vectorFatal: fatal, rpc: opts.rpc, redact });
+  process.exit(code);
 }
 failed = results.filter((r) => r.status === "FAIL").length;
 const passed = results.filter((r) => r.status === "PASS").length;

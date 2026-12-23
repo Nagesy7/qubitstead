@@ -33,7 +33,7 @@ Transaction receipts and devnet Explorer links for every challenge are in [v2/CH
 npx github:Nagesy7/qubitstead
 ```
 
-It checks the live mainnet token mint (Token-2022, 6 decimals, 1B supply, mint/freeze authority revoked), the Vector v3 program and the SHA-256 of the deployed ELF, all 5 Falcon-512 vault PDAs (owner and size) with their balances, the Pump.fun BondingCurve PDA and its creator, the Pump.fun creator vault, and the signed manifest at qubitstead.com against the pinned test vectors in [vectors/mainnet-v1.json](vectors/mainnet-v1.json). It prints a PASS/FAIL table and exits non-zero on any failure. Options: `--json`, `--rpc <url>` (or `SOLANA_RPC_URL`), `--rpc-secondary <url>`, `--dual-rpc`, `--export-snapshot <path>`, `--offline-snapshot <path>`, `--no-site`, `--vectors` (offline self-check). It never signs or sends anything. It does not verify the Falcon-512 manifest signature itself (that needs a Falcon verifier; see `tools/`).
+It checks the live mainnet token mint (Token-2022, 6 decimals, supply above 0 and at most the 1,000,000,000 launch cap, reporting current and burned supply, mint/freeze authority revoked), the Vector v3 program and the SHA-256 of the deployed ELF, all 5 Falcon-512 vault PDAs (owner and size) with their balances, the Pump.fun BondingCurve PDA and its creator, the Pump.fun creator vault, and the signed manifest at qubitstead.com against the pinned test vectors in [vectors/mainnet-v1.json](vectors/mainnet-v1.json). It prints a PASS/FAIL table and exits non-zero on any failure. Options: `--json`, `--rpc <url>` (or `SOLANA_RPC_URL`), `--rpc-secondary <url>`, `--dual-rpc`, `--export-snapshot <path>`, `--offline-snapshot <path>`, `--no-site`, `--vectors` (offline self-check), and the CI compute-unit gate flags `--max-cu`, `--cu-report`/`--receipt`, `--baseline`, `--max-cu-delta`, `--write-baseline` and `--tx` (see below). It never signs or sends anything. It does not verify the Falcon-512 manifest signature itself (that needs a Falcon verifier; see `tools/`).
 
 ### Don't trust one RPC: dual-RPC cross-check and offline snapshots
 
@@ -52,6 +52,45 @@ npx github:Nagesy7/qubitstead --offline-snapshot vectors/mainnet-snapshot-v1.jso
 - `--dual-rpc` / `--rpc-secondary` read the same accounts from both RPCs and fail (exit 1, with the exact differing field printed) if they disagree on any owner, executable flag, ProgramData SHA-256, mint/freeze/metadata-update authority, vault data, `bonding_curve.creator` or PDA identity. Only balances that move on their own (the Pump.fun creator vault, system PDAs, bonding-curve reserves) may drift by a slot. The two RPCs must be different hosts. If `HELIUS_API_KEY` is set, Helius is used as the default secondary; RPC URL credentials are never printed or written to a snapshot.
 - `--offline-snapshot` checks the `snapshotSha256` seal first (any 1-byte edit is rejected with exit 1), then re-runs every PDA, authority and hash check on the saved bytes. The seal detects accidental or malicious edits; it is not a signature, so pin the snapshot's hash or git commit from a source you trust. [vectors/mainnet-snapshot-v1.json](vectors/mainnet-snapshot-v1.json) is a ready-made dual-RPC snapshot of the live deployment.
 - Tests: `npm run test:unit` (`node --test`, zero dependencies; `QBTSTD_SKIP_LIVE=1` skips the live mainnet tests).
+
+### CI compute-unit gate: `--max-cu`, `--baseline`, `--write-baseline` (v1.2.0)
+
+`qubitstead-verify` 1.2.0 adds an offline compute-unit (CU) budget and regression gate for CI. It reads CU numbers from JSON files (or one finalized transaction via RPC) and exits non-zero when a build goes over budget or regresses.
+
+```bash
+# Bundled, verified Edgenet benchmarks (vectors/cu-benchmarks-v1.json), after the 8 offline vector checks
+npx qubitstead-verify --vectors --max-cu 200000     # exit 0: Falcon-512 151,393 / 151,465 CU, ML-DSA-44 197,133 / 197,017 / 197,340 CU
+npx qubitstead-verify --vectors --max-cu 100000     # exit 2: over budget
+
+# Your own measurements (one entry, an array, { "entries": [...] }, a saved getTransaction response, or an Edgenet receipts file)
+npx qubitstead-verify --cu-report cu-results.json --max-cu 200000
+
+# Save a baseline, then fail CI if any entry grows by more than --max-cu-delta CU (default 0)
+npx qubitstead-verify --cu-report cu-results.json --write-baseline cu-baseline.json
+npx qubitstead-verify --cu-report cu-results.json --baseline cu-baseline.json --max-cu-delta 500
+
+# Live: gate one finalized transaction's meta.computeUnitsConsumed
+npx qubitstead-verify --tx <signature> --rpc https://edgenet.solana.com --max-cu 200000
+
+# Machine-readable summary for CI
+npx qubitstead-verify --vectors --max-cu 200000 --json
+```
+
+- Entries are matched to the baseline by `name` (or `label`). CU is read from `computeUnitsConsumed`, `cu` or `txComputeUnits`. The baseline diff prints `baseline -> current (delta, %)` per entry. Improvements always pass.
+- A baseline entry that is missing from the current results fails with exit 1. A current entry with no baseline is listed as new and only checked against `--max-cu`. If an entry says `verified: false` or carries a transaction error, the run fails with exit 1.
+- CU gate exit codes: `0` pass, `1` verification failure, invalid input file, missing baseline entry or failed transaction, `2` CU budget exceeded or baseline regression (also usage or RPC errors). All other modes keep their existing exit codes.
+- `--receipt <path>` is an alias for `--cu-report <path>`. `--json` prints `entries`, `summary`, `exitCode` and, with `--vectors`, the vector results.
+- The bundled benchmarks are whole-transaction `computeUnitsConsumed` values of finalized Edgenet transactions (Falcon-512 transactions include the 150 CU SetComputeUnitLimit instruction). Account setup transactions are not part of the bundled set.
+
+GitHub Actions:
+
+```yaml
+- uses: actions/setup-node@v4
+  with:
+    node-version: 20
+- name: CU regression gate
+  run: npx qubitstead-verify@1.2.0 --vectors --max-cu 200000 --baseline cu-baseline.json --json
+```
 
 Or by hand:
 
@@ -78,7 +117,7 @@ Wording we hold ourselves to: **"PQ-hardened, never quantum-proof."** The token 
 
 | Item | Address |
 |---|---|
-| Token mint ($QBTSTD, 1,000,000,000 supply, 6 decimals; mint and freeze authority revoked) | `2WPoQ2svfpR2rnYSp2uCRoUQTaVeonPrT4tr1rGw5vHk` |
+| Token mint ($QBTSTD, 1,000,000,000 launch supply, 6 decimals; supply only falls with on-chain burns; mint and freeze authority revoked) | `2WPoQ2svfpR2rnYSp2uCRoUQTaVeonPrT4tr1rGw5vHk` |
 | Vector v3 program | `7iEa8kGk4UJNYNunaSM4FWzkmknJ7TshqFWqpmXat1m8` |
 | ProgramData | `6JVwNcLzWPgMm8sq78FsaZwkGibPLnfR4MmuZG6U8WtZ` |
 | Creator Fee Vault (100% inflow) | vault PDA `7QbtYeMNzftEKeRGcRHgryqGfbBj4LdXhwNeQkdDtRoD`, system PDA (the coin's creator on pump.fun) `m5bm2fNusktCZp6JazAC5UBVjTWAcFtDBsmXAp5vEVH` |

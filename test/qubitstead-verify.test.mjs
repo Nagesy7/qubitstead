@@ -294,6 +294,52 @@ test("snapshot: a RE-SEALED forgery (valid hash, bad content) still fails the re
   await forge("vault-owner", (s) => { s.accounts[V.vaults[1].vaultPda].owner = V.token.owner; }, /owned by Vector v3|DIFF/);
 });
 
+// ================= supply cap tests (hermetic mock RPC + offline snapshot) =================
+const SUPPLY_CHECK = /^0 < supply <= 1,000,000,000 \(non-inflationary cap\)$/;
+const setSupply = (raw) => (acc) => { acc[V.token.mint].data.writeBigUInt64LE(BigInt(raw), 36); };
+const supplyRow = (j) => j.results.find((x) => x.group === "token" && SUPPLY_CHECK.test(x.name));
+const supplyCases = [
+  // [raw supply, expected status, expected detail fragment]
+  ["1000000000000000", "PASS", "current supply 1,000,000,000; burned 0"],
+  ["998645065072103", "PASS", "current supply 998,645,065.072103; burned 1,354,934.927897"],
+  ["1", "PASS", "current supply 0.000001; burned 999,999,999.999999"],
+  ["1000000000000001", "FAIL", "current supply 1,000,000,000.000001"],
+  ["0", "FAIL", "current supply 0; burned 1,000,000,000"],
+];
+for (const [raw, status, frag] of supplyCases) {
+  test("supply cap (mock): raw " + raw + " -> " + status + ", reports current + burned supply", async () => {
+    await withMocks(setSupply(raw), setSupply(raw), async (a, b) => {
+      const single = await run(["--no-site", "--json", "--rpc", a.url]);
+      assert.equal(single.code, status === "PASS" ? 0 : 1, single.stdout.slice(0, 2000));
+      const row = supplyRow(json(single)); assert.ok(row, "supply check present"); assert.equal(row.status, status); assert.ok(row.detail.includes(frag), row.detail);
+      const dual = await dualRun(a, b, ["--json"]);
+      assert.equal(dual.code, status === "PASS" ? 0 : 1, dual.stdout.slice(0, 2000));
+      const drow = supplyRow(json(dual)); assert.ok(drow); assert.equal(drow.status, status); assert.ok(drow.detail.includes(frag), drow.detail);
+    });
+  });
+}
+
+test("supply cap (offline snapshot): committed snapshot (1B at capture) passes and reports burned 0", async () => {
+  const r = await run(["--offline-snapshot", COMMITTED, "--json"], { nodeArgs: ["--import", pathToFileURL(PRELOAD).href] });
+  assert.equal(r.code, 0, r.stdout.slice(0, 2000));
+  const row = supplyRow(json(r)); assert.ok(row); assert.equal(row.status, "PASS"); assert.ok(row.detail.includes("current supply 1,000,000,000; burned 0"), row.detail);
+});
+
+test("supply cap (offline snapshot): a re-sealed snapshot with burned supply passes; supply above 1B fails", async () => {
+  const mk = (raw, name) => {
+    const snap = load(COMMITTED); const a = snap.accounts[V.token.mint], d = Buffer.from(a.dataBase64, "base64");
+    d.writeBigUInt64LE(BigInt(raw), 36); a.dataBase64 = d.toString("base64"); a.dataSha256 = sha256(d);
+    if (a.secondary) { a.secondary.strict.dataSha256 = a.dataSha256; a.secondary.strict.supply = String(raw); } // keep the captured dual-RPC consensus consistent
+    const p = join(TMP, "supply-" + name + ".json"); writeFileSync(p, fileText(reseal(snap))); return p;
+  };
+  const ok = await run(["--offline-snapshot", mk("998645065072103", "burned"), "--json"]);
+  assert.equal(ok.code, 0, ok.stdout.slice(0, 2000));
+  const okRow = supplyRow(json(ok)); assert.equal(okRow.status, "PASS"); assert.ok(okRow.detail.includes("burned 1,354,934.927897"), okRow.detail);
+  const bad = await run(["--offline-snapshot", mk("1000000000000001", "inflated"), "--json"]);
+  assert.equal(bad.code, 1, bad.stdout.slice(0, 2000));
+  assert.equal(supplyRow(json(bad)).status, "FAIL");
+});
+
 // ================= live mainnet tests (read-only RPC) =================
 const live = { skip: LIVE ? false : "QBTSTD_SKIP_LIVE set" };
 
@@ -305,7 +351,8 @@ test("live: single-RPC verify (all existing checks still pass)", live, async () 
   for (const must of ["mint authority revoked", "freeze authority revoked", "deployed ELF SHA-256 = pinned build", "Vector v3 program exists, executable, upgradeable-loader owned", "creator vault stores pinned Falcon-512 key hash on-chain", "all 5 vault PDAs match", "Falcon-512 public key SHA-256 = pinned fingerprint", "bonding_curve.creator = Creator Fee Vault system PDA"]) assert.ok(names.includes(must), must);
   assert.ok(j.passed >= 49, "passed=" + j.passed);
   assert.equal(j.results.filter((x) => x.group === "dual-rpc").length, 0);
-  console.log("# live single-RPC: " + j.passed + " passed, " + j.failed + " failed via " + j.rpc);
+  const sup = supplyRow(j); assert.ok(sup, "supply cap check present"); assert.equal(sup.status, "PASS"); assert.match(sup.detail, /^current supply [\d,.]+; burned [\d,.]+ \(cap 1,000,000,000\)$/);
+  console.log("# live single-RPC: " + j.passed + " passed, " + j.failed + " failed via " + j.rpc + "; " + sup.detail);
 });
 
 test("live: dual-RPC verify (two independent real mainnet RPCs agree) + export snapshot", live, async () => {
@@ -317,6 +364,7 @@ test("live: dual-RPC verify (two independent real mainnet RPCs agree) + export s
   assert.equal(j.failed, 0); assert.equal(j.dualRpc.consensus, true); assert.equal(j.dualRpc.diffs.length, 0); assert.equal(j.dualRpc.accountsCompared, 15);
   assert.ok(j.results.some((x) => x.group === "dual-rpc" && /consensus: 15\/15/.test(x.name) && x.status === "PASS"));
   for (const label of ["Vector v3 executable flag + ProgramData SHA-256", "Token-2022 mint authorities", "Falcon-512 vault PDAs", "System PDAs", "BondingCurve PDA", "creator vault PDA"]) assert.ok(j.results.some((x) => x.group === "dual-rpc" && x.name.includes(label) && x.status === "PASS"), label);
+  const dsup = supplyRow(j); assert.ok(dsup, "supply cap check present"); assert.equal(dsup.status, "PASS");
   console.log("# live dual-RPC: " + j.passed + " passed, " + j.failed + " failed; " + j.rpc + " + " + j.rpcSecondary + "; slots " + j.dualRpc.primarySlot + " / " + j.dualRpc.secondarySlot);
   // the freshly exported live snapshot replays offline
   assert.equal(json(r).snapshotExport.path, out);

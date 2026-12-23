@@ -1,0 +1,55 @@
+{
+  "schema": "qubitstead-cu-benchmarks/1",
+  "note": "Verified on-chain compute-unit benchmarks for qubitstead-verify CI gates (--vectors --max-cu / --baseline). Whole-transaction meta.computeUnitsConsumed of finalized Solana Edgenet transactions (Falcon transactions include 150 CU for the SetComputeUnitLimit instruction). Values were re-read from https://edgenet.solana.com with getTransaction (finalized) on 24 Dec 2026. Contains no secrets.",
+  "cluster": {
+    "name": "Solana Edgenet (pq)",
+    "rpc": "https://edgenet.solana.com",
+    "genesisHash": "AE5oKD8UMTERYvmqBFaUepp6YFXUHzaeZfsxm4swKqFC"
+  },
+  "programs": {
+    "falcon-512": "77fTT5VcDUEPvki2v7yoAdRKpqcsxJEqkUcs6P4arFY",
+    "ml-dsa-44": "8fp8dWXT6Hg6FK3nmao472gUY34jHvSyYjgrQDyUsRNS"
+  },
+  "entries": [
+    {
+      "name": "falcon-512 verified transfer nonce0",
+      "scheme": "falcon-512",
+      "cluster": "edgenet",
+      "signature": "xfotDvjSoc6x67VfbuGv9w6WEN4PN4tk93jbpxo2DBLHTr8Fzdhr4HohPRj7yd9zbvWhMPpSe23WqquYeopFhDF",
+      "slot": 18583,
+      "computeUnitsConsumed": 151393
+    },
+    {
+      "name": "falcon-512 verified transfer nonce1",
+      "scheme": "falcon-512",
+      "cluster": "edgenet",
+      "signature": "5qTorqFnAdgHJpefhU6aZisoCEYjy86ajeLemQwwUnHhudAPYhz9rALG37qYAG3JMJRqerHfJXwDXrnyCJXDjEnp",
+      "slot": 18603,
+      "computeUnitsConsumed": 151465
+    },
+    {
+      "name": "ml-dsa-44 verify message #1",
+      "scheme": "ml-dsa-44",
+      "cluster": "edgenet",
+      "signature": "5kLaSRxUQHzMLr1825Ah482PxmnWZMZpeUjyTpSqEtrdMdJAomWLD7jyb1H3MPnJkRY6rLurZgFQzSMc39Bz9YRq",
+      "slot": 18796,
+      "computeUnitsConsumed": 197133
+    },
+    {
+      "name": "ml-dsa-44 verify message #2",
+      "scheme": "ml-dsa-44",
+      "cluster": "edgenet",
+      "signature": "43Uh53J3ZjqbwSQF8HaTNQqMk3SgFMUVP3YU6h6Vxe4pTjYY73WruJda1SDzsZXeb8enFbTRjcVqVHnHjT4rxoeg",
+      "slot": 18804,
+      "computeUnitsConsumed": 197017
+    },
+    {
+      "name": "ml-dsa-44 verify message #3",
+      "scheme": "ml-dsa-44",
+      "cluster": "edgenet",
+      "signature": "2NzTrxacmVUFCYFXb41NZLqJjyHZsXXg2yfcwgj4txYdBEXRJqqDfHNwGWaCc2VZr5abHNGqGUAqxVt4gUPD375x",
+      "slot": 18813,
+      "computeUnitsConsumed": 197340
+    }
+  ]
+}
