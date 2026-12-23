@@ -1,0 +1,24 @@
+[package]
+name = "heavy-key"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Solana Quantum Readiness Challenge 5: The Heavy Key — ML-DSA-44 (FIPS 204) verifier with prepared on-chain key. Devnet only, unaudited."
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pinocchio = { version = "0.12", default-features = false, features = ["cpi", "account-resize"] }
+pinocchio-system = "0.7.1"
+solana-ml-dsa = { git = "https://github.com/blueshift-gg/solana-ml-dsa", rev = "ffbadd4" }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+overflow-checks = false

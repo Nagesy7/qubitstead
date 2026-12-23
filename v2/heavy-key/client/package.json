@@ -1,0 +1,10 @@
+{
+  "name": "heavy-key-client",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@noble/post-quantum": "0.7.1",
+    "@solana/web3.js": "1",
+    "bs58": "6"
+  }
+}

@@ -2,9 +2,13 @@
 
 **Live on Solana mainnet since 23 Dec 2026. Developer-reviewed, not independently audited.**
 
-Site: [qubitstead.com](https://qubitstead.com) · Watch: [qubitstead.com/watch](https://qubitstead.com/watch) · Addresses: [qubitstead.com/addresses](https://qubitstead.com/addresses) · X: [@qubitstead](https://x.com/qubitstead) · Telegram: [t.me/Qubitstead](https://t.me/Qubitstead)
+Site: [qubitstead.com](https://qubitstead.com) · Watch: [qubitstead.com/watch](https://qubitstead.com/watch) · Challenges: [qubitstead.com/challenges](https://qubitstead.com/challenges) · Addresses: [qubitstead.com/addresses](https://qubitstead.com/addresses) · X: [@qubitstead](https://x.com/qubitstead) · Telegram: [t.me/Qubitstead](https://t.me/Qubitstead)
 
 This repository lets anyone independently check what Qubitstead says it built: the pinned patch, the build recipe, the expected binary hash, the verifier tooling and the rules.
+
+## Solana Quantum Readiness Challenges
+
+Public proof board for our devnet challenge builds (program IDs, finalized transactions, compute units, test counts, source): [v2/CHALLENGES.md](v2/CHALLENGES.md) · [qubitstead.com/challenges](https://qubitstead.com/challenges). Devnet challenge builds are unaudited reference code and are separate from the live mainnet vaults.
 
 ## Verify it in 30 seconds
 
