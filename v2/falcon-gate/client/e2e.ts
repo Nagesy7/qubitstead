@@ -23,6 +23,7 @@ import {
   TransactionInstruction,
   sendAndConfirmTransaction,
 } from "@solana/web3.js";
+import { address, getAddressEncoder, getProgramDerivedAddress } from "@solana/kit";
 
 const RPC_URL = process.env.RPC_URL || "https://api.devnet.solana.com";
 const PROGRAM_ID = new PublicKey(
@@ -61,13 +62,18 @@ function u64le(n: bigint | number): Buffer {
   return b;
 }
 
-function gatePda(publicKey: Uint8Array): PublicKey {
+async function gatePda(publicKey: Uint8Array): Promise<PublicKey> {
   const keyHash = sha256(publicKey);
-  return PublicKey.findProgramAddressSync(
-    [Buffer.from("gate"), keyHash],
-    PROGRAM_ID
-  )[0];
+  const [pda] = await getProgramDerivedAddress({
+    programAddress: address(PROGRAM_ID.toBase58()),
+    seeds: [Buffer.from("gate"), keyHash],
+  });
+  return new PublicKey(pda);
 }
+// @solana/kit address encoder: same 32 raw bytes as the legacy web3.js v1 key serializer.
+const ADDRESS_ENCODER = getAddressEncoder();
+const keyBytes = (k: PublicKey): Uint8Array => ADDRESS_ENCODER.encode(address(k.toBase58()));
+
 
 function intentDigest(
   gate: PublicKey,
@@ -77,8 +83,8 @@ function intentDigest(
 ): Buffer {
   return sha256(
     PREFIX,
-    gate.toBuffer(),
-    recipient.toBuffer(),
+    keyBytes(gate),
+    keyBytes(recipient),
     u64le(amount),
     u64le(nonce)
   );
@@ -147,7 +153,7 @@ console.log(`Payer (builder): ${payer.publicKey.toBase58()}`);
 // 1. Simulate prove() twice on-chain
 for (let i = 0; i < 2; i++) {
   const nonce = randomBytes(32);
-  const expected = sha256(nonce, payer.publicKey.toBuffer());
+  const expected = sha256(nonce, keyBytes(payer.publicKey));
   const tx = new Transaction().add(proveIx(nonce));
   tx.feePayer = payer.publicKey;
   tx.recentBlockhash = (await conn.getLatestBlockhash("confirmed")).blockhash;
@@ -168,7 +174,7 @@ if (!DO_SEND) {
 // 2. Generate fresh Falcon-512 keypair with @noble/post-quantum 0.7.1
 const { publicKey, secretKey } = falcon512padded.keygen();
 assert(publicKey.length === 897, `expected 897-byte pubkey, got ${publicKey.length}`);
-const gate = gatePda(publicKey);
+const gate = await gatePda(publicKey);
 
 if (SAVE_FALCON_KEY) {
   writeFileSync(

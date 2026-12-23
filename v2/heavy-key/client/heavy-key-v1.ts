@@ -32,6 +32,7 @@ import {
   TransactionInstruction,
 } from "@solana/web3.js";
 import bs58 from "bs58";
+import { address, getAddressEncoder, getProgramDerivedAddress } from "@solana/kit";
 
 const RPC_URL = process.env.RPC_URL || "https://api.devnet.solana.com";
 const PROGRAM_ID = new PublicKey(
@@ -59,13 +60,18 @@ function sha256(...parts: Uint8Array[]): Buffer {
   return h.digest();
 }
 
-function keyPda(publicKey: Uint8Array): PublicKey {
+async function keyPda(publicKey: Uint8Array): Promise<PublicKey> {
   const pkHash = sha256(publicKey);
-  return PublicKey.findProgramAddressSync(
-    [Buffer.from("mldsa"), pkHash],
-    PROGRAM_ID
-  )[0];
+  const [pda] = await getProgramDerivedAddress({
+    programAddress: address(PROGRAM_ID.toBase58()),
+    seeds: [Buffer.from("mldsa"), pkHash],
+  });
+  return new PublicKey(pda);
 }
+// @solana/kit address encoder: same 32 raw bytes as the legacy web3.js v1 key serializer.
+const ADDRESS_ENCODER = getAddressEncoder();
+const keyBytes = (k: PublicKey): Uint8Array => ADDRESS_ENCODER.encode(address(k.toBase58()));
+
 
 function ed25519SignRaw(message: Uint8Array, secretKey64: Uint8Array): Buffer {
   // PKCS8 DER wrapper for raw 32-byte Ed25519 private seed
@@ -178,7 +184,7 @@ export function buildV1Transaction(params: {
   header[o++] = instructions.length;
   header[o++] = addresses.length;
 
-  const addrBuf = Buffer.concat(addresses.map((a) => a.toBuffer()));
+  const addrBuf = Buffer.concat(addresses.map((a) => keyBytes(a)));
   const ixHeaders: Buffer[] = [];
   const ixPayloads: Buffer[] = [];
   for (const ix of instructions) {
@@ -303,7 +309,7 @@ async function main() {
       process.exit(1);
     }
     const pk = Buffer.from(pkHex, "hex");
-    const pda = keyPda(pk);
+    const pda = await keyPda(pk);
     console.log("Registering ML-DSA-44 key on devnet...");
     console.log("  Program ID:", PROGRAM_ID.toBase58());
     console.log("  Key PDA:   ", pda.toBase58());
@@ -340,14 +346,14 @@ async function main() {
       const sim = await simulateV1(tx, false);
       if (sim.value.err) throw new Error("prove failed: " + JSON.stringify(sim.value));
       const got = Buffer.from(sim.value.returnData.data[0], "base64").toString("hex");
-      const want = sha256(nonce, payer.publicKey.toBuffer()).toString("hex");
+      const want = sha256(nonce, keyBytes(payer.publicKey)).toString("hex");
       if (got !== want) throw new Error(`prove mismatch: ${got} != ${want}`);
       console.log(`[PASS] prove[${i}] CU=${sim.value.unitsConsumed}`);
     }
 
     // 2. Generate fresh @noble/post-quantum 0.7.1 ML-DSA-44 test key & register
     const { publicKey, secretKey } = ml_dsa44.keygen(randomBytes(32));
-    const pda = keyPda(publicKey);
+    const pda = await keyPda(publicKey);
     const setupTx = buildV1Transaction({
       feePayer: payer,
       recentBlockhash: blockhash,

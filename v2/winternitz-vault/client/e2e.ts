@@ -5,6 +5,7 @@ import { Connection, Keypair, PublicKey, SystemProgram, Transaction, Transaction
 import { SecretKey } from "@blueshift-gg/solana-winternitz/hazmat";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
+import { address, getProgramDerivedAddress } from "@solana/kit";
 
 const RPC = process.env.RPC_URL ?? "http://127.0.0.1:8899";
 const PROGRAM = new PublicKey(process.env.PROGRAM_ID!);
@@ -22,7 +23,7 @@ const openIx = (pk: Uint8Array, vault: PublicKey, amount: bigint) =>
 const spendIx = (vault: PublicKey, recipient: PublicKey, sig: Uint8Array) =>
   new TransactionInstruction({ programId: PROGRAM, data: Buffer.concat([disc("spend"), sig]),
     keys: [{ pubkey: vault, isSigner: false, isWritable: true }, { pubkey: recipient, isSigner: false, isWritable: true }] });
-const vaultFor = (pk: Uint8Array) => PublicKey.findProgramAddressSync([Buffer.from("vault"), sha(pk)], PROGRAM)[0];
+const vaultFor = async (pk: Uint8Array) => new PublicKey((await getProgramDerivedAddress({ programAddress: address(PROGRAM.toBase58()), seeds: [Buffer.from("vault"), sha(pk)] }))[0]);
 const digestFor = (vault: PublicKey, recipient: PublicKey) => sha(Buffer.from("quantum-ready:vault:"), vault.toBytes(), recipient.toBytes());
 
 async function simulate(ixs: TransactionInstruction[]) {
@@ -53,7 +54,7 @@ for (let i = 0; i < 2; i++) {
 // 2. judge-style simulations with fresh keys (a simulated spend reveals a signature, so each key is used for ONE message only)
 async function fresh() {
   const key = SecretKey.generate(fill); const pk = key.verifyingKey().toBytes();
-  const vault = vaultFor(pk); const recipient = Keypair.generate().publicKey;
+  const vault = await vaultFor(pk); const recipient = Keypair.generate().publicKey;
   const amount = BigInt(1_000_000 + Math.floor(Math.random() * 1_000_001));
   return { key, pk, vault, recipient, amount };
 }

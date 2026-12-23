@@ -5,6 +5,7 @@
   "dependencies": {
     "@noble/post-quantum": "0.7.1",
     "@solana/web3.js": "1",
-    "bs58": "6"
+    "bs58": "6",
+    "@solana/kit": "^8.7.0"
   }
 }

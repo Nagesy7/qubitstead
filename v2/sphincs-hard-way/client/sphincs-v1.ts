@@ -21,6 +21,7 @@ import {
   TransactionInstruction,
 } from "@solana/web3.js";
 import bs58 from "bs58";
+import { address, getAddressEncoder, getProgramDerivedAddress } from "@solana/kit";
 
 const RPC_URL = process.env.RPC_URL || "https://api.devnet.solana.com";
 const PAYER_PATH =
@@ -47,12 +48,17 @@ function sha256(...parts: Uint8Array[]): Buffer {
   return h.digest();
 }
 
-function bufferPda(owner: PublicKey): PublicKey {
-  return PublicKey.findProgramAddressSync(
-    [Buffer.from("sig"), owner.toBuffer()],
-    PROGRAM_ID
-  )[0];
+async function bufferPda(owner: PublicKey): Promise<PublicKey> {
+  const [pda] = await getProgramDerivedAddress({
+    programAddress: address(PROGRAM_ID.toBase58()),
+    seeds: [Buffer.from("sig"), keyBytes(owner)],
+  });
+  return new PublicKey(pda);
 }
+// @solana/kit address encoder: same 32 raw bytes as the legacy web3.js v1 key serializer.
+const ADDRESS_ENCODER = getAddressEncoder();
+const keyBytes = (k: PublicKey): Uint8Array => ADDRESS_ENCODER.encode(address(k.toBase58()));
+
 
 function ed25519SignRaw(message: Uint8Array, secretKey64: Uint8Array): Buffer {
   const seed = secretKey64.subarray(0, 32);
@@ -146,7 +152,7 @@ export function buildV1Transaction(params: {
   header[o++] = instructions.length;
   header[o++] = addresses.length;
 
-  const addrBuf = Buffer.concat(addresses.map((a) => a.toBuffer()));
+  const addrBuf = Buffer.concat(addresses.map((a) => keyBytes(a)));
   const ixHeaders: Buffer[] = [];
   const ixPayloads: Buffer[] = [];
   for (const ix of instructions) {
@@ -386,7 +392,7 @@ function countWotsChainSteps(pk: Uint8Array, msg: Uint8Array, sig: Uint8Array): 
 
 async function uploadSignature(sig: Uint8Array): Promise<{ sigs: string[]; slots: number[]; pda: PublicKey }> {
   if (sig.length !== SIG_LEN) throw new Error(`Expected ${SIG_LEN} byte sig, got ${sig.length}`);
-  const pda = bufferPda(payer.publicKey);
+  const pda = await bufferPda(payer.publicKey);
   const chunkSizes = [2620, 2620, 2616]; // 3 v1 txs, each ~2.85 KB
   const sigs: string[] = [];
   const slots: number[] = [];
@@ -427,14 +433,14 @@ async function runSelftest() {
   console.log("=== Challenge 9 Live Devnet Judge-Parity Self-Test ===");
   console.log("Program ID:", PROGRAM_ID.toBase58());
   console.log("Owner:", payer.publicKey.toBase58());
-  const pda = bufferPda(payer.publicKey);
+  const pda = await bufferPda(payer.publicKey);
   console.log("Buffer PDA:", pda.toBase58());
 
   // 1. prove x2
   const bh0 = await getBlockhash();
   for (let i = 0; i < 2; i++) {
     const nonce = randomBytes(32);
-    const expected = sha256(nonce, payer.publicKey.toBuffer());
+    const expected = sha256(nonce, keyBytes(payer.publicKey));
     const tx = buildV1Transaction({
       feePayer: payer,
       recentBlockhash: bh0,
@@ -593,7 +599,7 @@ async function runUpload(pkHex: string, msgHex: string, sigHex: string) {
     throw new Error(`Bad lengths: pk=${pk.length}, msg=${msg.length}, sig=${sig.length}`);
   }
   const steps = countWotsChainSteps(pk, msg, sig);
-  console.log(`Uploading judge signature (${steps} WOTS+ chain steps) to PDA ${bufferPda(payer.publicKey).toBase58()}...`);
+  console.log(`Uploading judge signature (${steps} WOTS+ chain steps) to PDA ${(await bufferPda(payer.publicKey)).toBase58()}...`);
   const { sigs, slots, pda } = await uploadSignature(sig);
   const bh = await getBlockhash();
   const sim = await simulateV1(
