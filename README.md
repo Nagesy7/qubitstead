@@ -13,14 +13,14 @@ This repository lets anyone independently check what Qubitstead says it built: t
 | # | Challenge | Result | Score |
 |---|-----------|--------|-------|
 | 1 | Challenge 1 | PASSED | pass/fail |
-| 2 | Falcon-512 Spend | #20 | `177,888` CU |
-| 3 | One-Time Winternitz Vault | #8 | `34,628` CU |
-| 4 | Falcon Gate | #9 | `170,201` CU |
-| 5 | The Heavy Key | #12 of 15 | `263,701` CU |
-| 6 | Quantum Swap | #13 | `227,024` CU (`1,579` B v1 tx) |
-| 7 | Airlock | #12 of 16 | `2,428` B (ties #1 wire size), `225,313` CU |
-| 8 | Crypto Agility | #12 of 15 | `1,158,215` CU |
-| 9 | SPHINCS+ the Hard Way | #7 of 14 | `342,710` CU normalized |
+| 2 | Falcon-512 Spend | #8 | `163,659` CU |
+| 3 | One-Time Winternitz Vault | #8 | `27,886` CU |
+| 4 | Falcon Gate | #8 | `115,469` CU |
+| 5 | The Heavy Key | #8 | `160,816` CU |
+| 6 | Quantum Swap | #2 | `56,410` CU |
+| 7 | Airlock | #12 | `2,428` B (ties #1 wire size) |
+| 8 | Crypto Agility | #4 | `1,153,926` CU (#1 among XMSS -> ML-DSA-44) |
+| 9 | SPHINCS+ the Hard Way | #7 | `298,642` CU |
 | 10 | Q-Day Audit | PASSED | pass/fail |
 
 Transaction receipts and devnet Explorer links for every challenge are in [v2/CHALLENGES.md](v2/CHALLENGES.md).
@@ -106,7 +106,8 @@ The hash of the deployed program (ProgramData `6JVwNcLzWPgMm8sq78FsaZwkGibPLnfR4
 | Part | Post-quantum? |
 |---|---|
 | Vector vaults on Solana mainnet (Creator Fee Vault, Quantum Heist, Training, Bug Bounty, Offline Reserve): withdrawals need a **Falcon-512** signature, verified on-chain by the program | **Yes** |
-| XMSS hash-based backup key for the vaults | Yes, but the backup vault is [not created yet](https://qubitstead.com/addresses) |
+| XMSS hash-based backup vault on Solana mainnet (DKKW25 XMSS, scheme 7) | **Yes — live on mainnet** (`B4xdQifKkEgGmwoNG6AyHJfyL8ejXYNqCWq83RDDixCn`, init tx `3ff3WNs3…WaFYS`) |
+| Policy-Vault v1.2 (`4TkF89QmsxWDSZgXp3r7K1hu43utKCVeVhJEMAsYrctR`) — permanently immutable (`--final`, `Authority: none`), WOTS+ Merkle root + Lean 4 verified invariants | **Yes — live on mainnet** (valid capped-spend proof `23Gi25Lf…v4sa`, on-chain drain rejection `kYQqRbSR…GJYpL`) |
 | The $QBTSTD token itself (SPL token transfers, holder wallets) | **No.** Ordinary Solana Ed25519 signatures |
 | Solana's base transaction signatures and fee payer | **No** |
 | The temporary upgrade authority, the build-costs wallet and users' own wallets | **No.** Ordinary Ed25519 keys |
@@ -125,6 +126,8 @@ Wording we hold ourselves to: **"PQ-hardened, never quantum-proof."** The token 
 | Training Vault (15%) | vault PDA `2robpNSSn1CCLTZCvsngAtLpC1GYgDYt4YacemXwro5n`, system PDA `9x3CrEfLeatRX56ftB2bZCKJjhN5Ut1dgugnWBkuGuen` |
 | Bug Bounty (20%) | vault PDA `DTFxPpXTAKSnsQHafQecxQWAvVBNetanG9BMkYaAUHRG`, system PDA `3W326vC37vRjgzYNHEEJF7yX2oURa1TuerhRz8maTX8i` |
 | Offline Reserve (10%) | vault PDA `Bxn3SKTKVda4fxSGqs9tvn1jtxaVUZTmQ5WDKuDjZ85g`, system PDA `Dcjo9gJTt9ynoB1nhxWoobTPumWZBuCW8S3o5R84neZG` |
+| XMSS Backup Vault (DKKW25 XMSS, scheme 7) | vault PDA `B4xdQifKkEgGmwoNG6AyHJfyL8ejXYNqCWq83RDDixCn`, system PDA `B5m5px5n2pvWVCAGhr2NbqV6LH1PjMjWFZWtA5v97xHQ` |
+| Policy-Vault v1.2 (permanently immutable `--final`, `Authority: none`) | program `4TkF89QmsxWDSZgXp3r7K1hu43utKCVeVhJEMAsYrctR`, Flywheel PDA `74AFGNxvfyuquCYXnN1dqBJeVfjZKfKpFyGZaJyUtbGJ`, Honeypot PDA `33B1JN9nmzzXMDfCKhtzobt36DHAK9U79w8nuuuNtM9n` |
 | Signed manifest fingerprint (SHA-256 of the creator vault's Falcon-512 public key) | `3ce8ca3aeb5daf7d81fe9926351821dd0dcd74812a8106b0aa2b109b50a21091` |
 
 The website's [addresses.json](https://qubitstead.com/addresses) is signed with the creator vault's Falcon-512 key. Never trust an address that is not on the official Addresses page or in this table.
